@@ -44,6 +44,7 @@ body{position:relative;background:#fff;color:var(--ink);font:400 20px/28px var(-
 .row{display:flex;align-items:baseline;gap:12px;touch-action:pan-y;transition:opacity .18s}
 .row.out{opacity:0}
 .row.drag{opacity:.4}
+.row.lift{background:var(--fill);border-radius:16px;margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
 .fo,.nf{min-height:60px;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.03em}
 .fo{align-items:center}
 .nf{padding:12px 0}
@@ -65,17 +66,18 @@ body{position:relative;background:#fff;color:var(--ink);font:400 20px/28px var(-
 .grip,.xb{display:none;place-items:center;flex:none;width:32px;height:32px;align-self:center;color:var(--dim);border-radius:50%}
 .grip{margin-left:auto;touch-action:none;cursor:grab}
 .grip .ic,.xb .ic{width:18px;height:18px}
+#tap{min-height:50vh;padding-top:7px;color:var(--dim);cursor:text}
 @media (hover:hover) and (pointer:fine){
   .grip,.xb{display:grid;opacity:0;transition:opacity .15s}
   .row:hover .grip,.row:hover .xb{opacity:1}
   .grip:hover{color:var(--ink)}.xb:hover{color:var(--red)}
 }
 @media (hover:none){
-  .ln{position:relative;padding-right:30px}
+  .ln{position:relative;padding-right:30px;cursor:pointer}
   .ln .grip{position:absolute;right:-8px;top:5px}
   .ln:focus-within .grip{display:grid}
+  #tap{cursor:pointer}
 }
-#tap{min-height:50vh;padding-top:7px;color:var(--dim);cursor:text}
 
 /* slash menu */
 #mn{position:absolute;left:20px;width:min(340px,calc(100% - 40px));z-index:5;padding:6px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 32px rgba(17,17,17,.12)}
@@ -143,10 +145,10 @@ const blankPending = () => ({ Sections: {}, Tasks: {} });
 let db = LS('t_db'), pending = LS('t_pending');
 if (!db || !Array.isArray(db.Sections) || !Array.isArray(db.Tasks)) db = blankDb();
 if (!pending || !pending.Sections || !pending.Tasks) pending = blankPending();
-db.Tasks = db.Tasks.filter(t => t.updatedAt);   // blank lines that were never saved
+db.Tasks = db.Tasks.filter(t => !t._new);   // blank lines that were never typed in
 let synced = !!LS('t_synced') || db.Sections.length > 0;
 let cur = '', sm = null, busy = false, dirty = false, tight = false, composing = false;
-let sw = null, press = null, drag = null, dragged = false;
+let sw = null, press = null, drag = null, dragged = false, lp = null, lpT = 0, lifted = false;
 let ctl = null, syncT = 0, timer = 0, again = false, connecting = false, offline = false, loadErr = '', impWarned = false;
 let gi = Math.floor(Math.random() * 9);
 const view = $('view'), mn = $('mn');
@@ -162,7 +164,8 @@ const topList = () => secs().filter(s => !s.parentId).map(o => ({ k: 'S', o })).
 // what a folder holds: its subfolders and its lines, in one list
 const kidsOf = pid => [...secs().filter(s => s.parentId === pid).map(o => ({ k: 'S', o })),
   ...db.Tasks.filter(t => !t.deleted && t.sectionId === pid).map(o => ({ k: 'T', o }))].sort(byOrder);
-const blank = () => ({ id: uid(), sectionId: cur, text: '', done: false, indent: 0, order: 0, due: '', type: 'todo', deleted: false, imp: false });
+// _new marks a blank line that has never been typed in; it is not saved or synced until it has text
+const blank = () => ({ id: uid(), sectionId: cur, text: '', done: false, indent: 0, order: 0, due: '', type: 'todo', deleted: false, imp: false, _new: true });
 const rowOf = id => view.querySelector('.row[data-id="' + CSS.escape(id) + '"]');
 const sig = () => JSON.stringify([secs().map(s => JSON.stringify([s.id, s.name, s.parentId, s.order])).sort(),
   db.Tasks.filter(t => !t.deleted).map(t => JSON.stringify([t.id, t.sectionId, t.text, t.done, t.order, t.due, !!t.imp])).sort()]);
@@ -171,25 +174,33 @@ const saveLocal = () => { SS('t_db', db); SS('t_pending', pending); };
 const statusTxt = () => { const n = waiting(); return n ? `${n} change${n > 1 ? 's' : ''} to sync` : offline ? 'Offline' : 'Synced'; };
 function paintStatus() { const e = $('stat'); if (e) e.textContent = statusTxt(); }
 function touch(kind, o) {
+  delete o._new;
   o.updatedAt = Math.max(Date.now(), (o.updatedAt || 0) + 1);
   pending[kind][o.id] = clone(o); saveLocal(); paintStatus(); schedule(1200);
 }
-// remove a line: saved ones are flagged deleted, never-saved blanks just vanish
+// remove a line: saved ones are flagged deleted, never-typed blanks just vanish
 function gone(n) {
-  if (n.updatedAt) { n.deleted = true; touch('Tasks', n); }
-  else { db.Tasks = db.Tasks.filter(x => x !== n); saveLocal(); }
+  if (n._new) { db.Tasks = db.Tasks.filter(x => x !== n); saveLocal(); }
+  else { n.deleted = true; touch('Tasks', n); }
 }
 function prune(pid) { db.Tasks.filter(t => !t.deleted && t.sectionId === pid && !t.text.trim()).forEach(gone); }
 
 /* ---------- dates and greeting ---------- */
-const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const p2 = n => String(n).padStart(2, '0');
 const day = k => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return d; };
 const iso = k => { const d = day(k); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+// Today / Tomorrow / Yesterday, then the day name for the rest of this week (Monday to Sunday), then "Mon, 21 Jan"
 function dueTxt(v) {
   const a = String(v).split('-').map(Number); if (a.length < 3 || a.some(isNaN)) return String(v);
   const dt = new Date(a[0], a[1] - 1, a[2], 12), k = Math.round((dt - day(0)) / 864e5);
-  return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : WD[dt.getDay()] + ' ' + a[2] + ' ' + MO[a[1] - 1] + (a[0] !== new Date().getFullYear() ? ' ' + a[0] : '');
+  if (k === 0) return 'Today';
+  if (k === 1) return 'Tomorrow';
+  if (k === -1) return 'Yesterday';
+  const left = (7 - day(0).getDay()) % 7;   // days left in this week
+  if (k > 1 && k <= left) return WDL[dt.getDay()];
+  return WD[dt.getDay()] + ', ' + a[2] + ' ' + MO[a[1] - 1] + (Math.abs(k) > 300 ? ' ' + a[0] : '');
 }
 function greets() {
   const d = new Date(), h = d.getHours();
@@ -242,7 +253,7 @@ function merge(sent, data) {
     const map = {};
     data[k].forEach(r => map[r.id] = r);
     Object.values(pending[k]).forEach(p => { const r = map[p.id]; if (!r || p.updatedAt > r.updatedAt) map[p.id] = clone(p); });
-    db[k].forEach(x => { if (!x.updatedAt && !map[x.id]) map[x.id] = x; });   // a blank line you're still typing in
+    db[k].forEach(x => { if (x._new && !map[x.id]) map[x.id] = x; });   // a blank line you're about to type in
     db[k] = Object.values(map);
   });
   if (!impWarned && sent.Tasks.some(t => t.imp) && data.Tasks.length && !('imp' in data.Tasks[0])) {
@@ -272,6 +283,7 @@ const svg = (d, c) => `<svg viewBox="0 0 24 24" class="ic${c ? ' ' + c : ''}" ar
 const I = { left: 'M15 6l-6 6 6 6', right: 'M9 6l6 6-6 6', x: 'M18 6L6 18M6 6l12 12', grip: 'M5 9h14M5 15h14' };
 const tools = `<span class="grip" aria-hidden="true">${svg(I.grip)}</span><span class="xb" role="button" aria-label="Delete">${svg(I.x)}</span>`;
 const duHtml = n => `<span class="du" role="button" tabindex="0" aria-label="Date: ${esc(dueTxt(n.due))}">${esc(dueTxt(n.due))}</span>`;
+const foHtml = o => `<div class="row fo" data-k="S" data-id="${esc(o.id)}" role="button" tabindex="0"><span class="nm">${esc(o.name || 'Untitled')}</span>${tools}</div>`;
 function rowHtml(x) {
   const o = x.o, id = esc(o.id);
   if (x.k === 'S') return `<div class="row sf" data-k="S" data-id="${id}" role="button" tabindex="0"><span class="nm">${esc(o.name || 'Untitled')}</span>${svg(I.right, 'chev')}${tools}</div>`;
@@ -290,7 +302,7 @@ function home() {
   const a = greets();
   return `<div class="date">${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
     <h1 class="greet">${esc(a[gi % a.length])}</h1>
-    <div class="list" id="tl">${topList().map(x => `<div class="row fo" data-k="S" data-id="${esc(x.o.id)}" role="button" tabindex="0"><span class="nm">${esc(x.o.name || 'Untitled')}</span>${tools}</div>`).join('')}</div>
+    <div class="list" id="tl">${topList().map(x => foHtml(x.o)).join('')}</div>
     <div class="nf" id="nf" contenteditable="plaintext-only" role="textbox" aria-label="New folder name" data-ph="New folder" autocapitalize="words" spellcheck="false"></div>
     <div class="foot"><span id="stat">${statusTxt()}</span> · <span id="dis" role="button" tabindex="0">Disconnect</span></div>`;
 }
@@ -362,23 +374,53 @@ function mid(c, i) {   // an order value that lands at position i in the list c
 function saveOrder(box) {   // the screen order becomes the saved order
   [...box.children].forEach((r, j) => {
     const o = obj(r.dataset.k, r.dataset.id), v = (j + 1) * 10;
-    if (o && o.order !== v) { o.order = v; if (o.updatedAt) touch(kindOf(r.dataset.k), o); }
+    if (o && o.order !== v) { o.order = v; if (!o._new) touch(kindOf(r.dataset.k), o); }
   });
   saveLocal();
 }
 function settle() { if (tight) { tight = false; saveOrder($('tl')); } }
 
-/* ---------- lines ---------- */
+/* ---------- folders and lines ---------- */
+// Return creates the folder and opens it; tapping away (or ✓ on the keyboard) creates it and stays on Home
+function makeFolder(el, open) {
+  const v = el.textContent.trim(); if (!v) return;
+  el.innerHTML = '';
+  const t = topList(), f = { id: uid(), name: v, icon: '', parentId: '', order: (t.length ? t[t.length - 1].o.order : 0) + 10, deleted: false };
+  db.Sections.push(f); touch('Sections', f);
+  if (open) { cur = f.id; render('sl'); scrollTo(0, 0); addLine(); }
+  else { const l = $('tl'); if (l && !cur) l.insertAdjacentHTML('beforeend', foHtml(f)); }
+}
 function addLine() {
   const c = kidsOf(cur), l = c[c.length - 1];
   let n = l && l.k === 'T' && !l.o.text.trim() ? l.o : null;
   if (!n) { n = blank(); n.order = l ? l.o.order + 10 : 10; db.Tasks.push(n); $('tl').insertAdjacentHTML('beforeend', rowHtml({ k: 'T', o: n })); }
   $('tap').textContent = ''; focusLine(n.id, 0);
 }
+function newLine(el, row, n) {   // Return in a line = a new line
+  const txt = el.textContent, off = caret(el); if (!txt.trim()) return;
+  const c = kidsOf(cur), i = c.findIndex(x => x.o === n), nx = blank();
+  if (off === 0) { nx.order = mid(c, i); db.Tasks.push(nx); row.insertAdjacentHTML('beforebegin', rowHtml({ k: 'T', o: nx })); }
+  else {
+    const rest = txt.slice(off);
+    if (rest) { n.text = txt.slice(0, off); touch('Tasks', n); el.textContent = n.text; }
+    nx.text = rest; nx.order = mid(c, i + 1); db.Tasks.push(nx);
+    if (rest) touch('Tasks', nx);
+    row.insertAdjacentHTML('afterend', rowHtml({ k: 'T', o: nx }));
+  }
+  settle(); focusLine(nx.id, 0);
+}
+function enter(el) {   // what Return does, wherever you are
+  if (el.id === 'nf') return makeFolder(el, true);
+  if (el.id === 'ttl') return addLine();
+  if (!el.classList.contains('tx')) return;
+  const row = el.closest('.row'), n = row && task(row.dataset.id); if (!n) return;
+  if (sm && sm.id === n.id) return choose(Math.max(0, sm.hi));
+  newLine(el, row, n);
+}
 function resetRow(r) { r.style.transform = ''; r.style.opacity = ''; }
 function delRow(r) {
   const k = r.dataset.k, o = obj(k, r.dataset.id); if (!o) return resetRow(r);
-  if (k === 'T' && !o.updatedAt) { gone(o); r.remove(); hint(); return; }
+  if (k === 'T' && o._new) { gone(o); r.remove(); hint(); return; }
   const hit = [];
   if (k === 'T') hit.push(['Tasks', o]);
   else {
@@ -454,7 +496,6 @@ function choose(i) {
   if (it.k === 'date') { sm = { id: n.id, mode: 'date', items: dateItems(n), hi: 0, off }; drawMenu(); }
 }
 mn.addEventListener('click', e => {
-  e.stopPropagation();
   const m = e.target.closest('.mi'); if (!m) return;
   if (m.classList.contains('pk')) { if (e.target.id === 'dp') { try { e.target.showPicker(); } catch (_) {} } return; }
   choose(+m.dataset.i);
@@ -469,7 +510,9 @@ document.addEventListener('mousedown', e => {   // keep the caret where it is wh
   const t = e.target; if (!t.closest) return;
   if (t.closest('.grip,.xb') || (t.closest('#mn') && !t.closest('.pk'))) e.preventDefault();
 });
-document.addEventListener('click', e => { if (sm && !(e.target.closest && e.target.closest('.tx'))) closeMenu(); });
+document.addEventListener('pointerdown', e => {   // a tap anywhere else closes the menu
+  const t = e.target; if (sm && !(t.closest && t.closest('#mn,.du,.tx'))) closeMenu();
+});
 
 /* ---------- taps ---------- */
 view.addEventListener('click', e => {
@@ -480,7 +523,6 @@ view.addEventListener('click', e => {
   if (t.closest('.grip')) return;
   if (t.closest('.xb')) return delRow(r);
   if (t.closest('.du')) {
-    e.stopPropagation();
     const n = task(r.dataset.id); if (!n) return;
     if (sm && sm.id === n.id && sm.mode === 'date') return closeMenu();
     sm = { id: n.id, mode: 'date', items: dateItems(n), hi: -1, off: null }; return drawMenu();
@@ -490,6 +532,7 @@ view.addEventListener('click', e => {
   if (t.closest('#tap')) return addLine();
   if (r && !t.closest('.tx')) { const el = r.querySelector('.tx'); put(el, el.textContent.length); }
 });
+view.addEventListener('contextmenu', e => { if (lp || lifted) e.preventDefault(); });
 
 /* ---------- typing ---------- */
 view.addEventListener('compositionstart', () => composing = true);
@@ -500,7 +543,8 @@ view.addEventListener('focusin', e => {
 });
 view.addEventListener('focusout', e => {
   const el = e.target; if (busy || !el.classList) return;
-  if (el.id === 'ttl') { const s = sec(cur); if (s && !el.textContent.trim()) { s.name = 'Untitled'; el.textContent = 'Untitled'; touch('Sections', s); } }
+  if (el.id === 'nf') makeFolder(el, false);
+  else if (el.id === 'ttl') { const s = sec(cur); if (s && !el.textContent.trim()) { s.name = 'Untitled'; el.textContent = 'Untitled'; touch('Sections', s); } }
   else if (el.classList.contains('tx')) {
     const r = el.closest('.row'), n = r && task(r.dataset.id);
     if (n && !n.text.trim() && !(sm && sm.id === n.id)) { gone(n); r.remove(); hint(); }
@@ -516,45 +560,29 @@ view.addEventListener('input', e => {
     n.text = el.textContent; touch('Tasks', n); slash(el, n);
   }
 });
+// the Return key, caught a second way in case the phone keyboard doesn't report it as a key press
+view.addEventListener('beforeinput', e => {
+  if (e.inputType !== 'insertParagraph' && e.inputType !== 'insertLineBreak') return;
+  const t = e.target, el = t && t.closest ? t.closest('[contenteditable]') : null; if (!el) return;
+  e.preventDefault(); enter(el);
+});
 view.addEventListener('keydown', e => {
   const el = e.target, k = e.key; if (e.isComposing || !el.classList) return;
   if (el.id === 'ain') { if (k === 'Enter') connect(); else $('aerr').textContent = ''; return; }
-  if (el.id === 'nf') {
-    if (k === 'Enter') {
-      e.preventDefault();
-      const v = el.textContent.trim(); if (!v) return;
-      const t = topList(), f = { id: uid(), name: v, icon: '', parentId: '', order: (t.length ? t[t.length - 1].o.order : 0) + 10, deleted: false };
-      db.Sections.push(f); touch('Sections', f); cur = f.id; render('sl'); scrollTo(0, 0); addLine();
-    }
-    if (k === 'Escape') { el.innerHTML = ''; el.blur(); }
-    return;
-  }
-  if (el.id === 'ttl') { if (k === 'Enter') { e.preventDefault(); addLine(); } if (k === 'Escape') el.blur(); return; }
+  if (k === 'Enter' && el.isContentEditable) { e.preventDefault(); return enter(el); }
+  if (el.id === 'nf') { if (k === 'Escape') { el.innerHTML = ''; el.blur(); } return; }
+  if (el.id === 'ttl') { if (k === 'Escape') el.blur(); return; }
   if (!el.classList.contains('tx')) return;
   const row = el.closest('.row'), n = task(row.dataset.id); if (!n) return;
   if (sm && sm.id === n.id) {
     const L = sm.items.length, dm = sm.mode === 'date';
     if (k === 'ArrowDown' || (dm && k === 'ArrowRight')) { e.preventDefault(); sm.hi = (sm.hi + 1) % L; return drawMenu(); }
     if (k === 'ArrowUp' || (dm && k === 'ArrowLeft')) { e.preventDefault(); sm.hi = (sm.hi + L - 1) % L; return drawMenu(); }
-    if (k === 'Enter' || k === 'Tab') { e.preventDefault(); return choose(Math.max(0, sm.hi)); }
+    if (k === 'Tab') { e.preventDefault(); return choose(Math.max(0, sm.hi)); }
     if (k === 'Escape') { e.preventDefault(); return closeMenu(); }
   }
   const off = caret(el), mod = e.metaKey || e.ctrlKey;
   if (k === 'Escape') { el.blur(); return; }
-  if (k === 'Enter') {   // Return = a new line
-    e.preventDefault();
-    const txt = el.textContent; if (!txt.trim()) return;
-    const c = kidsOf(cur), i = c.findIndex(x => x.o === n), nx = blank();
-    if (off === 0) { nx.order = mid(c, i); db.Tasks.push(nx); row.insertAdjacentHTML('beforebegin', rowHtml({ k: 'T', o: nx })); }
-    else {
-      const rest = txt.slice(off);
-      if (rest) { n.text = txt.slice(0, off); touch('Tasks', n); el.textContent = n.text; }
-      nx.text = rest; nx.order = mid(c, i + 1); db.Tasks.push(nx);
-      if (rest) touch('Tasks', nx);
-      row.insertAdjacentHTML('afterend', rowHtml({ k: 'T', o: nx }));
-    }
-    settle(); focusLine(nx.id, 0); return;
-  }
   if (k === 'Backspace' && off === 0 && getSelection().isCollapsed) {
     const pv = row.previousElementSibling, pn = pv && pv.dataset.k === 'T' ? task(pv.dataset.id) : null;
     if (pn) {
@@ -593,43 +621,61 @@ view.addEventListener('paste', e => {
   focusLine(last.id, last.text.length);
 });
 
-/* ---------- handle: drag to reorder ---------- */
+/* ---------- reordering: drag the handle (Mac, and the line you're typing in), or press and hold a folder (iPhone) ---------- */
+function dragMove(x, y) {
+  if (y < 90) scrollBy(0, -10); else if (y > innerHeight - 90) scrollBy(0, 10);
+  const hit = document.elementFromPoint(x, y), over = hit && hit.closest && hit.closest('.row');
+  if (!over || over === drag || over.parentElement !== drag.parentElement) return;
+  const kids = [...drag.parentElement.children], i = kids.indexOf(drag), j = kids.indexOf(over), r = over.getBoundingClientRect(), half = r.top + r.height / 2;
+  if (j < i && y < half) for (let k = i - 1; k >= j; k--) drag.after(kids[k]);
+  else if (j > i && y > half) for (let k = i + 1; k <= j; k++) drag.before(kids[k]);
+}
+function endDrag() {
+  press = null; if (!drag) { lifted = false; return; }
+  const box = drag.parentElement; drag.classList.remove('drag', 'lift'); drag = null; lifted = false;
+  dragged = true; setTimeout(() => dragged = false, 400);   // the tap that ends a drag must not open the folder
+  saveOrder(box); flush();
+}
 view.addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (g) press = { x: e.clientX, y: e.clientY, row: g.closest('.row') }; });
 document.addEventListener('pointermove', e => {
-  if (!press) return;
+  if (!press || lifted) return;
   if (!drag) {
     if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < 5) return;
     if (!press.row.isConnected) { press = null; return; }
     drag = press.row; drag.classList.add('drag'); closeMenu();
   }
-  if (e.clientY < 90) scrollBy(0, -10); else if (e.clientY > innerHeight - 90) scrollBy(0, 10);
-  const hit = document.elementFromPoint(e.clientX, e.clientY), over = hit && hit.closest('.row');
-  if (!over || over === drag || over.parentElement !== drag.parentElement) return;
-  const kids = [...drag.parentElement.children], i = kids.indexOf(drag), j = kids.indexOf(over), r = over.getBoundingClientRect(), half = r.top + r.height / 2;
-  if (j < i && e.clientY < half) for (let k = i - 1; k >= j; k--) drag.after(kids[k]);
-  else if (j > i && e.clientY > half) for (let k = i + 1; k <= j; k++) drag.before(kids[k]);
+  dragMove(e.clientX, e.clientY);
 });
-function endPress() {
-  press = null; if (!drag) return;
-  const box = drag.parentElement; drag.classList.remove('drag'); drag = null;
-  dragged = true; setTimeout(() => dragged = false, 60);
-  saveOrder(box); flush();
+document.addEventListener('pointerup', () => { if (!lifted) endDrag(); });
+document.addEventListener('pointercancel', () => { if (!lifted) endDrag(); });
+function lift() {   // a folder held for a moment gets picked up
+  const p = lp; lp = null;
+  if (!p || !p.row.isConnected || drag) return;
+  if (sw && sw.row) resetRow(sw.row);
+  sw = null; press = null; closeMenu();
+  drag = p.row; lifted = true; drag.classList.add('lift');
 }
-document.addEventListener('pointerup', endPress);
-document.addEventListener('pointercancel', endPress);
 
-/* ---------- touch: swipe a row left = delete, swipe right = back ---------- */
+/* ---------- touch: hold a folder = reorder, swipe a row left = delete, swipe right = back ---------- */
 view.addEventListener('touchstart', e => {
-  const t = e.touches[0];
-  sw = !KEY || e.target.closest('.grip,input') ? null : { x: t.clientX, y: t.clientY, row: e.target.closest('.row'), on: false };
+  const t = e.touches[0], r = e.target.closest('.row');
+  clearTimeout(lpT); lp = null;
+  if (!KEY || lifted || e.target.closest('.grip,input')) { sw = null; return; }
+  sw = { x: t.clientX, y: t.clientY, row: r, on: false };
+  if (r && r.dataset.k === 'S' && e.touches.length === 1 && !e.target.closest('.xb')) { lp = { x: t.clientX, y: t.clientY, row: r }; lpT = setTimeout(lift, 380); }
 }, { passive: true });
 view.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  if (lifted) { if (e.cancelable) e.preventDefault(); dragMove(t.clientX, t.clientY); return; }
+  if (lp && Math.hypot(t.clientX - lp.x, t.clientY - lp.y) > 8) { clearTimeout(lpT); lp = null; }
   if (!sw) return;
-  const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+  const dx = t.clientX - sw.x, dy = t.clientY - sw.y;
   if (!sw.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 14) return; sw.on = true; }
   if (sw.row && dx < 0) { sw.row.style.transform = `translateX(${Math.round(dx)}px)`; sw.row.style.opacity = Math.max(.25, 1 + dx / 200); }
-}, { passive: true });
+}, { passive: false });
 view.addEventListener('touchend', e => {
+  clearTimeout(lpT); lp = null;
+  if (lifted) { if (!e.touches.length) endDrag(); sw = null; return; }
   if (!sw) return;
   const s = sw, dx = e.changedTouches[0].clientX - s.x; sw = null;
   if (!s.on) return;
@@ -637,7 +683,12 @@ view.addEventListener('touchend', e => {
   if (s.row) resetRow(s.row);
   if (dx > 80 && cur) goBack(); else flush();
 });
-view.addEventListener('touchcancel', () => { if (sw && sw.row) resetRow(sw.row); sw = null; });
+view.addEventListener('touchcancel', () => {
+  clearTimeout(lpT); lp = null;
+  if (lifted) endDrag();
+  if (sw && sw.row) resetRow(sw.row);
+  sw = null;
+});
 
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', e => {
