@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tasks">
-<meta name="theme-color" content="#f5f5f5">
+<meta name="theme-color" content="#ffffff">
 <title>Tasks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,229 +15,113 @@
 <link rel="apple-touch-icon" id="touchicon">
 <link rel="icon" id="favicon">
 <style>
-:root{color-scheme:light;--bg:#f5f5f5;--card:#fff;--fill:#f2f2f2;--track:#ececec;--line:#e8e8e8;--ink:#111;--mute:#5c5c5c;--dim:#8a8a8a;--acc:#f4511e;--accT:#b83c08;--red:#b3261e;--kb:0px;
+:root{color-scheme:light;--ink:#111;--mute:#5c5c5c;--dim:#8a8a8a;--fill:#f2f2f2;--line:#e8e8e8;--acc:#f4511e;--imp:#ea4e1a;--due:#cf6d3c;--red:#b3261e;
   --ease:cubic-bezier(.22,1,.36,1);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--font:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
 *::-webkit-scrollbar{display:none;width:0;height:0}
 [hidden]{display:none!important}
-html{background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none}
-body{background:var(--bg);color:var(--ink);font:400 16px/20px var(--font);letter-spacing:-.015em;font-variant-numeric:tabular-nums;min-height:100vh;max-width:480px;margin:0 auto;
-  padding:0 20px calc(100px + var(--sab));-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;border-radius:0;text-align:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;
-  transition:transform .16s var(--ease),background-color .2s,color .2s}
-button:active{transform:scale(.96)}
-input,textarea{font:400 16px/20px var(--font);letter-spacing:inherit;color:var(--ink);-webkit-user-select:text;user-select:text}
-.ic{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.ic.s20{width:20px;height:20px}.ic.s16{width:16px;height:16px}
-.emo{width:24px;font-size:20px;line-height:24px;text-align:center;flex:none}
-.mu{color:var(--mute)}.dm{color:var(--dim)}.oc{color:var(--accT)}
-
-/* header */
-.top{position:sticky;top:0;z-index:6;margin:0 -20px;height:calc(var(--sat) + 56px);padding:calc(var(--sat) + 6px) 20px 6px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;
-  background:var(--bg);text-align:center;font-size:17px;font-weight:600}
-.tw{position:relative;justify-self:center;min-width:0;max-width:calc(100% - 56px)}
-#title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rb{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}
-.rb .ic{width:20px;height:20px}
-.panel .rb{background:var(--fill)}
-.ld{position:absolute;left:100%;top:50%;width:1em;height:1em;margin:-.5em 0 0 8px;opacity:0;transition:opacity .25s;pointer-events:none}
-.ld.on,.ld.ok{opacity:1}
-.ld svg{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
-.ld .tr{stroke:#d9d9d9}
-.ld .ar,.ld .ck{stroke:var(--ink)}
-.ld.on .sp{animation:spin .8s linear infinite}
-.ld .ck{opacity:0;stroke-dasharray:14;stroke-dashoffset:14}
-.ld.ok .sp{opacity:0}
-.ld.ok .ck{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .3s ease .05s}
-@keyframes spin{to{transform:rotate(360deg)}}
+html{background:#fff;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{position:relative;background:#fff;color:var(--ink);font:400 20px/28px var(--font);letter-spacing:-.02em;min-height:100vh;min-height:100dvh;max-width:680px;margin:0 auto;
+  padding:0 28px calc(40px + var(--sab));-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;caret-color:var(--acc)}
+.ic{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[role=button]{cursor:pointer}
+[role=button]:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+[contenteditable]{outline:0;-webkit-user-select:text;user-select:text;word-break:break-word;cursor:text}
+[contenteditable]:empty::before{content:attr(data-ph);color:var(--dim)}
 
 /* motion */
-main{display:block}
-main.in>*{animation:up .36s var(--ease) both}
+#view.sl{animation:sl .34s var(--ease) both}
+#view.sr{animation:sr .34s var(--ease) both}
+#view.in{animation:up .4s var(--ease) both}
+@keyframes sl{from{opacity:0;transform:translateX(26px)}}
+@keyframes sr{from{opacity:0;transform:translateX(-26px)}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 
-/* big number */
-.amt{display:flex;align-items:baseline;justify-content:center;width:100%;height:56px;margin-top:28px;font-size:56px;font-weight:600;letter-spacing:-.05em;line-height:1;white-space:nowrap}
-.cap{display:block;width:100%;text-align:center;color:var(--mute);font-size:15px;margin-top:8px}
-.cap.lg{font-size:16px;margin-top:10px}
-.cap b{color:var(--ink);font-weight:600}
+/* home */
+.date{padding-top:calc(var(--sat) + 32px);font-size:17px;line-height:24px;font-weight:500;color:var(--mute)}
+.greet,.ttl{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.04em;margin-top:8px}
+.list{margin-top:40px}
+.row{display:flex;align-items:baseline;gap:12px;touch-action:pan-y;transition:opacity .18s}
+.row.out{opacity:0}
+.row.drag{opacity:.4}
+.fo,.nf{min-height:60px;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.03em}
+.fo{align-items:center}
+.nf{padding:12px 0}
+.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{margin-top:56px;font-size:15px;line-height:20px;color:var(--mute)}
 
-/* cards, sections, rows */
-.card{background:var(--card);border-radius:24px;padding:4px 20px;margin-top:12px}
-.tt{display:flex;align-items:center;justify-content:space-between;gap:12px;height:84px;margin-top:24px;padding:0 20px}
-.tt>div{min-width:0}
-.tt b{display:block;font-weight:600}
-.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 20px 0;font-size:15px;color:var(--mute)}
-.sec button{color:var(--ink);font-weight:500;padding:6px 0;margin:-6px 0}
-.row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left}
-.row.s1{min-height:56px}
-.row.kid{padding-left:36px}
-.row.dn .g{color:var(--dim)}
-.row.dn .tx,.row.dn .nm{text-decoration:line-through;text-decoration-color:#c4c4c4}
-button.row:active{transform:scale(.985)}
-.g{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g.mu{font-weight:400}
-button.g:active{transform:none}
-.nm{display:block;overflow:hidden;text-overflow:ellipsis}
-.sub{display:block;font-size:14px;font-weight:400;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub.oc{color:var(--accT)}
-.m{font-weight:600;text-align:right;white-space:nowrap}
-.empty{text-align:center;color:var(--mute);padding:56px 20px;font-size:15px}
-.empty b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:4px}
-.empty .btn{margin-top:20px}
-.more{display:block;width:100%;padding:20px 0 4px;text-align:center;color:var(--mute);font-size:15px}
-
-/* tick circle */
-.cb{position:relative;width:24px;height:24px;border-radius:50%;border:1.8px solid #c4c4c4;display:grid;place-items:center;color:transparent;flex:none}
-.cb::after{content:'';position:absolute;inset:-14px -10px}
-.cb.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.cb .ic{stroke-width:2.6}
-
-/* list page: one flat list, drawn as cards that break at headings */
-#list{margin-top:24px}
-#list .row{touch-action:pan-y}
-.blk{background:var(--card);padding:10px 8px 10px 20px;min-height:56px}
-.blk:not(.hd):first-child,.hd+.blk:not(.hd){border-top-left-radius:24px;border-top-right-radius:24px}
-.blk:not(.hd):last-child,.blk:not(.hd):has(+.hd){border-bottom-left-radius:24px;border-bottom-right-radius:24px}
-.blk.hd{background:none;min-height:44px;padding-top:6px;padding-bottom:6px;margin-top:16px}
-.blk.hd:first-child{margin-top:0}
-.blk.drag{opacity:.45}
-.tx{outline:0;white-space:pre-wrap;word-break:break-word;min-height:20px;-webkit-user-select:text;user-select:text;cursor:text}
-.tx:empty::before{content:attr(data-ph);color:var(--dim);font-weight:400}
-.text .tx{font-weight:400}
-.h1 .tx{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.03em}
-.h2 .tx{font-size:17px;line-height:24px;font-weight:600}
-.h3 .tx{font-size:15px;font-weight:500;color:var(--mute)}
-.grip,.hx{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#b0b0b0;flex:none}
-.grip{touch-action:none;cursor:grab}
-.hx{display:none}
+/* folder page */
+.nav{position:sticky;top:0;z-index:2;margin:0 -28px;padding:calc(var(--sat) + 4px) 22px 0;background:#fff}
+.bk{display:inline-flex;align-items:center;gap:2px;height:48px;padding-right:12px;font-size:18px;font-weight:500}
+.ttl{margin-top:4px}
+.lines{margin-top:24px}
+.ln{padding:7px 0}
+.tx{flex:0 1 auto;min-width:8px;min-height:28px;white-space:pre-wrap}
+.ln.imp .tx{color:var(--imp);font-weight:500}
+.ln.dn .tx{color:var(--mute);text-decoration:line-through;text-decoration-color:#b0b0b0}
+.du{flex:none;font-size:15px;line-height:20px;font-weight:500;letter-spacing:-.01em;color:var(--due);white-space:nowrap}
+.sf{align-items:center;min-height:52px;font-weight:600}
+.chev{width:20px;height:20px;color:var(--dim)}
+.grip,.xb{display:none;place-items:center;flex:none;width:32px;height:32px;align-self:center;color:var(--dim);border-radius:50%}
+.grip{margin-left:auto;touch-action:none;cursor:grab}
+.grip .ic,.xb .ic{width:18px;height:18px}
 @media (hover:hover) and (pointer:fine){
-  .blk .grip{opacity:0}.blk:hover .grip,.blk:focus-within .grip{opacity:1}
-  .row:hover>.hx{display:grid}.hx:hover{color:var(--red)}.grip:hover{color:var(--ink)}
+  .grip,.xb{display:grid;opacity:0;transition:opacity .15s}
+  .row:hover .grip,.row:hover .xb{opacity:1}
+  .grip:hover{color:var(--ink)}.xb:hover{color:var(--red)}
 }
+@media (hover:none){
+  .ln{position:relative;padding-right:30px}
+  .ln .grip{position:absolute;right:-8px;top:5px}
+  .ln:focus-within .grip{display:grid}
+}
+#tap{min-height:50vh;padding-top:7px;color:var(--dim);cursor:text}
 
-/* buttons */
-.btn{display:grid;place-items:center;width:100%;height:56px;border-radius:28px;background:var(--ink);color:#fff;font-weight:600;text-align:center}
-.btn.sm{width:auto;height:44px;border-radius:22px;padding:0 24px;flex:none}
-.btn.no{background:#e9e9e9;color:var(--mute)}
-.del{display:grid;place-items:center;width:100%;height:48px;margin-top:4px;color:var(--red);font-weight:500;text-align:center}
-.tbtn{height:44px;padding:0 4px;font-size:16px;font-weight:500}
-.mini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--fill);flex:none}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px;touch-action:pan-x}
-.chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:20px;background:var(--fill);font-size:15px;font-weight:500;white-space:nowrap;flex:none}
-.chip .ic{width:16px;height:16px}.chip .emo{width:18px;font-size:15px}
-.chip.on{background:var(--ink);color:#fff}
-
-/* sheet parts */
-.shd{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;height:44px;text-align:center;font-size:17px;font-weight:600;flex:none}
-.shd>:first-child{justify-self:start}.shd>:last-child{justify-self:end}
-.shd>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lab{display:flex;align-items:center;height:32px;margin-top:16px;font-size:15px;color:var(--mute)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--fill);border-radius:24px;padding:4px}
-.seg button,.seg label{position:relative;height:40px;border-radius:20px;display:grid;place-items:center;font-size:15px;font-weight:500;text-align:center;overflow:hidden;cursor:pointer}
-.seg .on,.tile.on{background:var(--ink);color:#fff}
-.seg input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;-webkit-appearance:none;appearance:none;cursor:pointer}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.tile{height:48px;border-radius:16px;background:var(--fill);display:grid;place-items:center}
-.inp{display:block;width:100%;height:52px;border:0;border-radius:26px;background:var(--fill);padding:0 20px;outline:0;-webkit-appearance:none;appearance:none}
-textarea.inp{height:auto;min-height:52px;padding:16px 20px;resize:none;overflow:hidden}
-.inp::placeholder{color:#6b6b6b}
-.inp:focus{box-shadow:inset 0 0 0 2px var(--ink)}
-.inp.w{background:var(--card)}
-.mt{margin-top:16px}
-
-/* bottom bar */
-#tb{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:10;width:min(100vw,480px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;
-  padding:8px 8px max(8px,calc(var(--sab) - 8px));background:var(--card);border-top:1px solid var(--line)}
-.tab{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--dim)}
-.tab.on{color:var(--ink);background:#f0f0f0}
-.fab{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
-
-/* sheet */
-.sheet{position:fixed;inset:0 0 var(--kb) 0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(17,17,17,0);transition:background .3s}
-.sheet.on{display:flex}
-.sheet.open{background:rgba(17,17,17,.4)}
-.panel{background:var(--card);width:100%;max-width:480px;border-radius:32px 32px 0 0;padding:8px 20px calc(22px + var(--sab));max-height:calc(100% - var(--sat) - 8px);
-  overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;transform:translateY(105%);transition:transform .44s var(--ease);will-change:transform}
-.sheet.open .panel{transform:none}
-.panel.drag{transition:none}
-.grab{width:36px;height:5px;border-radius:3px;background:#d9d9d9;margin:0 auto 8px}
+/* slash menu */
+#mn{position:absolute;left:20px;width:min(340px,calc(100% - 40px));z-index:5;padding:6px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 32px rgba(17,17,17,.12)}
+#mn.date{display:flex;flex-wrap:wrap;gap:6px;padding:10px;width:min(400px,calc(100% - 40px))}
+.mi{position:relative;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 14px;border-radius:14px;font-size:18px;font-weight:500;cursor:pointer;overflow:hidden}
+.mi.hi{background:var(--fill)}
+@media (hover:hover){.mi:hover{background:var(--fill)}}
+.hk{font-size:15px;font-weight:400;color:var(--mute)}
+#mn.date .mi{height:40px;border-radius:20px;background:var(--fill);font-size:16px}
+#mn.date .mi.hi{background:var(--ink);color:#fff}
+.mi input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;-webkit-appearance:none;appearance:none;cursor:pointer}
 
 /* toast */
-.toast{position:fixed;z-index:30;top:calc(var(--sat) + 10px);left:50%;transform:translate(-50%,-12px);max-width:88%;height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:#fff;
-  display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.toast{position:fixed;z-index:30;top:calc(var(--sat) + 10px);left:50%;transform:translate(-50%,-12px);max-width:88%;height:46px;padding:0 20px;border-radius:23px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;gap:14px;font-size:16px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
 .toast span{overflow:hidden;text-overflow:ellipsis}
-.toast button{height:44px;font-weight:600;color:#ff9a76}
+.toast button{font:inherit;letter-spacing:inherit;font-weight:600;color:#ff9a76;background:none;border:0;height:46px;cursor:pointer}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.show.act{pointer-events:auto}
 
-/* setup + search */
-.setup{display:flex;flex-direction:column;gap:12px;padding-top:40px;text-align:center}
-.setup h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.03em}
-.setup .ic{margin:0 auto;width:32px;height:32px}
-.search{position:relative;margin-top:8px}
-.search .ic{position:absolute;left:18px;top:16px;width:20px;height:20px;color:var(--mute);pointer-events:none}
-.search .inp{padding-left:48px;background:var(--card)}
+/* connect + loading */
+.setup{padding-top:calc(var(--sat) + 72px)}
+.cap{margin-top:12px;color:var(--mute);font-size:17px;line-height:24px}
+.inp{display:block;width:100%;height:56px;margin-top:28px;border:0;border-radius:28px;background:var(--fill);padding:0 22px;font:400 17px/24px var(--font);letter-spacing:inherit;color:var(--ink);outline:0;
+  -webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
+.inp::placeholder{color:#6b6b6b}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.err{min-height:24px;margin-top:8px;padding:0 22px;font-size:15px;line-height:24px;color:var(--red)}
+.btn{display:grid;place-items:center;height:56px;margin-top:4px;border-radius:28px;background:var(--ink);color:#fff;font-size:18px;font-weight:600;transition:transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.empty{padding-top:calc(var(--sat) + 30vh);text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-weight:600;font-size:22px;line-height:28px;margin-bottom:6px}
+.empty .btn{margin-top:28px}
+.lnk{margin-top:16px;font-size:17px;color:var(--mute)}
+
+@media (min-width:760px){.date{padding-top:72px}.nav{padding-top:20px}.setup{padding-top:96px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <button class="rb" id="hl" onclick="go('home')" aria-label="Back" data-ic="left"></button>
-  <span class="tw"><span id="title">Tasks</span><span class="ld" id="ld"><svg class="sp" viewBox="0 0 16 16"><circle class="tr" cx="8" cy="8" r="6.2"/><path class="ar" d="M8 1.8a6.2 6.2 0 0 1 6.2 6.2"/></svg><svg class="ck" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span></span>
-  <button class="rb" id="hr" onclick="openPageForm(ui.cur)" aria-label="List options" data-ic="dots"></button>
-</header>
 <main id="view"></main>
-
-<nav id="tb">
-  <button class="tab" data-tab="home" onclick="go('home')" aria-label="Home" data-ic="home"></button>
-  <button class="tab" data-tab="due" onclick="go('due')" aria-label="Due" data-ic="calendar"></button>
-  <button class="fab" onclick="openAdd()" aria-label="Add" data-ic="plus"></button>
-  <button class="tab" data-tab="search" onclick="go('search')" aria-label="Search" data-ic="search"></button>
-  <button class="tab" data-tab="done" onclick="go('done')" aria-label="Completed" data-ic="done"></button>
-</nav>
-
-<div class="sheet" id="sheet"><div class="panel" id="panel"><div class="grab"></div><div id="sb"></div></div></div>
-<div class="toast" id="toast"></div>
+<div id="mn" role="listbox" aria-label="Line options" hidden></div>
+<div class="toast" id="toast" aria-live="polite"></div>
 
 <script>
-/* ---------- icons ---------- */
-const IC = {
-  home:'M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M10 12h4v4h-4z',
-  calendar:'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16',
-  plus:'M12 5v14M5 12h14',
-  minus:'M5 12h14',
-  x:'M18 6L6 18M6 6l12 12',
-  check:'M5 12l5 5L20 7',
-  done:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 12l2 2 4-4',
-  left:'M15 6l-6 6 6 6',
-  right:'M9 6l6 6-6 6',
-  search:'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6',
-  trash:'M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3',
-  lock:'M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0M8 11V7a4 4 0 1 1 8 0v4',
-  dots:'M4 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M18 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0',
-  folder:'M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2',
-  file:'M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z',
-  inbox:'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 13h3l3 3h4l3-3h3',
-  work:'M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a20 20 0 0 0 18 0',
-  book:'M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13',
-  food:'M19 3v12h-5c-.023-3.681.184-7.406 5-12zM19 15v6h-1v-3M8 4v17M5 4v3a3 3 0 1 0 6 0V4',
-  bag:'M6.331 8H17.67a2 2 0 0 1 1.977 2.304l-1.255 8.152A3 3 0 0 1 15.426 21H8.574a3 3 0 0 1-2.965-2.544l-1.255-8.152A2 2 0 0 1 6.331 8zM9 11V6a3 3 0 0 1 6 0v5',
-  car:'M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 17H3v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0H9m-6-6h15m-6 0V6',
-  bolt:'M13 3v7h6l-8 11v-7H5l8-11',
-  plane:'M16 10h4a2 2 0 0 1 0 4h-4l-4 7H9l2-7H7l-2 2H2l2-4-2-4h3l2 2h4L9 3h3z',
-  heart:'M19.5 13.572L12 21l-2.896-2.868m-6.117-8.104A5 5 0 0 1 12 7.006a5 5 0 1 1 7.5 6.572M3 13h2l2 3 2-6 1 3h3',
-  movie:'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 4v16M16 4v16M4 8h4M4 16h4M4 12h16M16 8h4M16 16h4',
-  bookmark:'M18 7v14l-6-4-6 4V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4z',
-  coin:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1M12 7v10',
-  users:'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85',
-  gift:'M3 9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5a2.5 2.5 0 0 1 0 5',
-};
-const PICK = ['folder','file','inbox','home','work','book','bag','food','car','plane','heart','bolt','coin','users','gift','movie','bookmark','calendar'];
-const EMO = { '🏠':'home', '📥':'inbox', '📁':'folder', '📄':'file' };
-const ic = (n, c) => `<svg viewBox="0 0 24 24" class="ic${c ? ' ' + c : ''}" aria-hidden="true"><path d="${IC[n] || IC.file}"/></svg>`;
-const icName = k => k.startsWith('i:') ? k.slice(2) : EMO[k];
-const secIc = s => { const k = s.icon || '📄', n = icName(k); return n ? ic(n) : `<span class="emo">${esc(k)}</span>`; };
+const NAME = 'Monish';   // the name used in the greeting
 
 /* ---------- storage and link (the key lives in the address: #k=...) ---------- */
 const $ = id => document.getElementById(id);
@@ -256,69 +140,77 @@ if (KEY) setKey(KEY);
 const KINDS = ['Sections', 'Tasks'];
 const blankDb = () => ({ Sections: [], Tasks: [] });
 const blankPending = () => ({ Sections: {}, Tasks: {} });
-let db = LS('t_db') || blankDb(), pending = LS('t_pending') || blankPending();
-let ui = Object.assign({ cur: '', hideDone: {}, last: '' }, LS('t_ui') || {});
-let tab = 'home', q = '', hv = null, day = '';
-let sheetOn = false, add = null, tk = null, pf = null;
-let ctl = null, syncT = 0, timer = 0, again = false, connecting = false, offline = false, loadErr = '', dirty = false;
-let press = null, drag = null, dragged = false, sw = null, composing = false;
-const shown = {}, scrollPos = {};
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let db = LS('t_db'), pending = LS('t_pending');
+if (!db || !Array.isArray(db.Sections) || !Array.isArray(db.Tasks)) db = blankDb();
+if (!pending || !pending.Sections || !pending.Tasks) pending = blankPending();
+db.Tasks = db.Tasks.filter(t => t.updatedAt);   // blank lines that were never saved
+let synced = !!LS('t_synced') || db.Sections.length > 0;
+let cur = '', sm = null, busy = false, dirty = false, tight = false, composing = false;
+let sw = null, press = null, drag = null, dragged = false;
+let ctl = null, syncT = 0, timer = 0, again = false, connecting = false, offline = false, loadErr = '', impWarned = false;
+let gi = Math.floor(Math.random() * 9);
+const view = $('view'), mn = $('mn');
 
-/* ---------- helpers ---------- */
-const TYPES = [['todo', 'To-do'], ['text', 'Text'], ['h1', 'H1'], ['h2', 'H2'], ['h3', 'H3']];
-const PH = { todo: 'To-do', text: 'Text', h1: 'Heading 1', h2: 'Heading 2', h3: 'Heading 3' };
-const MD = [[/^\[ ?\]\s/, 'todo'], [/^###\s/, 'h3'], [/^##\s/, 'h2'], [/^#\s/, 'h1']];
-const typ = b => b.type || 'todo';
-const live = k => db[k].filter(x => !x.deleted);
-const byOrder = (a, b) => a.order - b.order;
-const secs = () => live('Sections');
+/* ---------- data helpers ---------- */
+const secs = () => db.Sections.filter(s => !s.deleted);
 const sec = id => db.Sections.find(s => s.id === id && !s.deleted);
-const tops = () => secs().filter(s => !s.parentId).sort(byOrder);
-const kidsOf = id => secs().filter(s => s.parentId === id).sort(byOrder);
-const pages = () => tops().flatMap(s => [s, ...kidsOf(s.id)]);
-const tasksOf = id => live('Tasks').filter(t => t.sectionId === id).sort(byOrder);
-const byId = id => db.Tasks.find(t => t.id === id && !t.deleted);
-const todos = () => live('Tasks').filter(t => typ(t) === 'todo' && t.text.trim() && sec(t.sectionId));
-const openIn = id => tasksOf(id).filter(t => typ(t) === 'todo' && !t.done && t.text.trim()).length;
-const doneIn = id => tasksOf(id).filter(t => typ(t) === 'todo' && t.done);
-const secName = id => { const s = sec(id); return s ? s.name || 'Untitled' : ''; };
-const p2 = n => String(n).padStart(2, '0');
-const iso = k => { const d = new Date(); d.setDate(d.getDate() + k); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
-const dShort = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
-function dueInfo(due) {
-  const [y, m, d] = due.split('-').map(Number), dt = new Date(y, m - 1, d), t = new Date(); t.setHours(0, 0, 0, 0);
-  const n = Math.round((dt - t) / 864e5);
-  const ds = dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) + (y !== t.getFullYear() ? ' ' + y : '');
-  if (n < 0) return { n, cls: 'oc', txt: `Overdue ${-n} day${n < -1 ? 's' : ''} · ${ds}` };
-  if (n === 0) return { n, cls: 'oc', txt: 'Today' };
-  return { n, cls: '', txt: n === 1 ? 'Tomorrow' : ds };
-}
-const sig = () => JSON.stringify([
-  secs().map(s => JSON.stringify([s.id, s.name, s.icon, s.parentId, s.order])).sort(),
-  live('Tasks').map(t => JSON.stringify([t.id, t.sectionId, t.text, t.done, t.indent, t.order, t.due, typ(t)])).sort()]);
+const task = id => db.Tasks.find(t => t.id === id && !t.deleted);
+const obj = (k, id) => k === 'S' ? sec(id) : task(id);
+const kindOf = k => k === 'S' ? 'Sections' : 'Tasks';
+const byOrder = (a, b) => a.o.order - b.o.order || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || (a.o.id < b.o.id ? -1 : 1);
+const topList = () => secs().filter(s => !s.parentId).map(o => ({ k: 'S', o })).sort(byOrder);
+// what a folder holds: its subfolders and its lines, in one list
+const kidsOf = pid => [...secs().filter(s => s.parentId === pid).map(o => ({ k: 'S', o })),
+  ...db.Tasks.filter(t => !t.deleted && t.sectionId === pid).map(o => ({ k: 'T', o }))].sort(byOrder);
+const blank = () => ({ id: uid(), sectionId: cur, text: '', done: false, indent: 0, order: 0, due: '', type: 'todo', deleted: false, imp: false });
+const rowOf = id => view.querySelector('.row[data-id="' + CSS.escape(id) + '"]');
+const sig = () => JSON.stringify([secs().map(s => JSON.stringify([s.id, s.name, s.parentId, s.order])).sort(),
+  db.Tasks.filter(t => !t.deleted).map(t => JSON.stringify([t.id, t.sectionId, t.text, t.done, t.order, t.due, !!t.imp])).sort()]);
 const waiting = () => KINDS.reduce((n, k) => n + Object.keys(pending[k]).length, 0);
-const saveLocal = () => { SS('t_db', db); SS('t_pending', pending); SS('t_ui', ui); };
+const saveLocal = () => { SS('t_db', db); SS('t_pending', pending); };
 const statusTxt = () => { const n = waiting(); return n ? `${n} change${n > 1 ? 's' : ''} to sync` : offline ? 'Offline' : 'Synced'; };
 function paintStatus() { const e = $('stat'); if (e) e.textContent = statusTxt(); }
 function touch(kind, o) {
   o.updatedAt = Math.max(Date.now(), (o.updatedAt || 0) + 1);
   pending[kind][o.id] = clone(o); saveLocal(); paintStatus(); schedule(1200);
 }
+// remove a line: saved ones are flagged deleted, never-saved blanks just vanish
+function gone(n) {
+  if (n.updatedAt) { n.deleted = true; touch('Tasks', n); }
+  else { db.Tasks = db.Tasks.filter(x => x !== n); saveLocal(); }
+}
+function prune(pid) { db.Tasks.filter(t => !t.deleted && t.sectionId === pid && !t.text.trim()).forEach(gone); }
+
+/* ---------- dates and greeting ---------- */
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const p2 = n => String(n).padStart(2, '0');
+const day = k => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + k); return d; };
+const iso = k => { const d = day(k); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+function dueTxt(v) {
+  const a = String(v).split('-').map(Number); if (a.length < 3 || a.some(isNaN)) return String(v);
+  const dt = new Date(a[0], a[1] - 1, a[2], 12), k = Math.round((dt - day(0)) / 864e5);
+  return k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : k === -1 ? 'Yesterday' : WD[dt.getDay()] + ' ' + a[2] + ' ' + MO[a[1] - 1] + (a[0] !== new Date().getFullYear() ? ' ' + a[0] : '');
+}
+function greets() {
+  const d = new Date(), h = d.getHours();
+  const a = (h < 5 ? ['Up late, @?', 'Still at it, @?', 'Hello, night owl']
+    : h < 8 ? ['Early start, @', 'Up before the sun, @?', 'Rise and shine, @']
+    : h < 12 ? ['Good morning, @', 'Morning, @', 'Coffee first, @?']
+    : h < 17 ? ['Good afternoon, @', 'Back at it, @', 'Afternoon, @']
+    : h < 21 ? ['Good evening, @', 'Evening, @', 'Winding down, @?']
+    : ['One last thing, @?', 'Night shift, @?', 'Almost done, @?']).slice();
+  const dx = { 1: 'Monday again, @', 5: 'Happy Friday, @', 6: 'Weekend mode, @', 0: 'Sunday reset, @?' }[d.getDay()];
+  if (dx) a.push(dx);
+  return a.map(s => s.replace('@', NAME));
+}
+
+/* ---------- toast ---------- */
 function toast(m, undo) {
   const t = $('toast');
   t.innerHTML = `<span>${esc(m)}</span>${undo ? '<button>Undo</button>' : ''}`;
   t.classList.toggle('act', !!undo); t.classList.add('show');
   if (undo) t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), undo ? 5000 : 2400);
-}
-function countTo(el, from, to) {
-  if (!el) return;
-  const k = el._k = (el._k || 0) + 1;
-  if (RM || from === to) { el.textContent = to; return; }
-  const t0 = performance.now();
-  const step = t => { if (el._k !== k) return; const p = Math.min(1, Math.max(0, (t - t0) / 400)), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), undo ? 5000 : 2600);
 }
 
 /* ---------- sync: one request and one timer at a time ---------- */
@@ -338,525 +230,420 @@ async function sync(leaving) {
     if (!j.ok) throw Object.assign(new Error(j.error || 'Script error'), { srv: 1 });
     if (key === KEY) { merge(sent, j.data); ok = true; }
   } catch (e) { if (key === KEY) failed(e); }
-  finally { clearTimeout(cut); if (ctl === c) ctl = null; ldEnd(ok); }
+  finally { clearTimeout(cut); if (ctl === c) ctl = null; }
   if (key !== KEY) return;
   if (ok) { if (again) { again = false; sync(); } }
   else { again = false; schedule(15000); }
 }
 function merge(sent, data) {
-  const before = sig(), first = connecting || !secs().length;
+  const before = sig(), first = !synced;
   KINDS.forEach(k => {
     sent[k].forEach(s => { const p = pending[k][s.id]; if (p && p.updatedAt <= s.updatedAt) delete pending[k][s.id]; });
     const map = {};
     data[k].forEach(r => map[r.id] = r);
     Object.values(pending[k]).forEach(p => { const r = map[p.id]; if (!r || p.updatedAt > r.updatedAt) map[p.id] = clone(p); });
+    db[k].forEach(x => { if (!x.updatedAt && !map[x.id]) map[x.id] = x; });   // a blank line you're still typing in
     db[k] = Object.values(map);
   });
-  offline = false; loadErr = '';
+  if (!impWarned && sent.Tasks.some(t => t.imp) && data.Tasks.length && !('imp' in data.Tasks[0])) {
+    impWarned = true; toast('Update Code.gs to keep Important marks');
+  }
+  offline = false; loadErr = ''; synced = true; SS('t_synced', 1);
   if (connecting) { connecting = false; toast('Connected'); }
-  if (!secs().length) seed();
+  if (!db.Sections.length) seed();
   saveLocal(); paintStatus();
-  if (first) { render(true); return; }
-  dirty = dirty || before !== sig();
-  if (dirty && !drag && !sw && !composing) { dirty = false; render(false); }
+  if (first || view.querySelector('.empty')) { render('in'); return; }
+  dirty = dirty || before !== sig(); flush();
 }
 function failed(e) {
   if (connecting) { connecting = false; setKey(''); renderSetup("Couldn't connect. Check the link, and that access is set to Anyone."); return; }
   const srv = e.srv || e instanceof SyntaxError;
   if (!offline) toast(srv ? 'Google Sheet error: ' + e.message : 'Offline · changes are saved here');
   offline = true; loadErr = srv ? e.message : 'Check your connection.'; paintStatus();
-  if (!secs().length) render(false);
+  if (!synced && !secs().length) render('');
 }
 function seed() {
-  const a = { id: uid(), name: 'Personal', icon: 'i:home', parentId: '', order: 1, deleted: false };
-  const b = { id: uid(), name: 'Inbox', icon: 'i:inbox', parentId: a.id, order: 1, deleted: false };
-  db.Sections.push(a, b); touch('Sections', a); touch('Sections', b);
-}
-let ldT = 0;
-function ldOn() { const l = $('ld'); clearTimeout(ldT); l.classList.remove('ok'); l.classList.add('on'); }
-function ldEnd(ok) {
-  const l = $('ld'); if (!l.classList.contains('on')) return;
-  l.classList.remove('on');
-  if (ok) { l.classList.add('ok'); clearTimeout(ldT); ldT = setTimeout(() => l.classList.remove('ok'), 1200); }
+  const a = { id: uid(), name: 'Personal', icon: '', parentId: '', order: 10, deleted: false };
+  db.Sections.push(a); touch('Sections', a);
 }
 
-/* ---------- shell ---------- */
-function shell() {
-  const pg = !!KEY && tab === 'page';
-  $('title').textContent = !KEY ? 'Tasks' : pg ? secName(ui.cur) : { home: 'Tasks', due: 'Due', search: 'Search', done: 'Completed' }[tab];
-  $('hl').style.visibility = $('hr').style.visibility = pg ? '' : 'hidden';
-  document.querySelectorAll('#tb [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === (tab === 'page' ? 'home' : tab)));
+/* ---------- drawing ---------- */
+const svg = (d, c) => `<svg viewBox="0 0 24 24" class="ic${c ? ' ' + c : ''}" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = { left: 'M15 6l-6 6 6 6', right: 'M9 6l6 6-6 6', x: 'M18 6L6 18M6 6l12 12', grip: 'M5 9h14M5 15h14' };
+const tools = `<span class="grip" aria-hidden="true">${svg(I.grip)}</span><span class="xb" role="button" aria-label="Delete">${svg(I.x)}</span>`;
+const duHtml = n => `<span class="du" role="button" tabindex="0" aria-label="Date: ${esc(dueTxt(n.due))}">${esc(dueTxt(n.due))}</span>`;
+function rowHtml(x) {
+  const o = x.o, id = esc(o.id);
+  if (x.k === 'S') return `<div class="row sf" data-k="S" data-id="${id}" role="button" tabindex="0"><span class="nm">${esc(o.name || 'Untitled')}</span>${svg(I.right, 'chev')}${tools}</div>`;
+  return `<div class="row ln${o.imp ? ' imp' : ''}${o.done ? ' dn' : ''}" data-k="T" data-id="${id}"><div class="tx" contenteditable="plaintext-only" role="textbox" aria-label="Line" autocapitalize="sentences" spellcheck="false">${esc(o.text)}</div>${o.due ? duHtml(o) : ''}${tools}</div>`;
 }
-const VIEWS = { home: vHome, due: vDue, search: vSearch, done: vDone, page: vPage };
+function paintRow(r, n) {
+  r.className = 'row ln' + (n.imp ? ' imp' : '') + (n.done ? ' dn' : '');
+  const d = r.querySelector('.du'); if (d) d.remove();
+  if (n.due) r.querySelector('.tx').insertAdjacentHTML('afterend', duHtml(n));
+}
+function home() {
+  if (!synced && !secs().length) {
+    return loadErr ? `<div class="empty"><b>Couldn't load</b>${esc(loadErr)}<div class="btn" id="retry" role="button" tabindex="0">Retry</div><div class="lnk" id="dis" role="button" tabindex="0">Change link</div></div>`
+      : '<div class="empty">Loading…</div>';
+  }
+  const a = greets();
+  return `<div class="date">${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+    <h1 class="greet">${esc(a[gi % a.length])}</h1>
+    <div class="list" id="tl">${topList().map(x => `<div class="row fo" data-k="S" data-id="${esc(x.o.id)}" role="button" tabindex="0"><span class="nm">${esc(x.o.name || 'Untitled')}</span>${tools}</div>`).join('')}</div>
+    <div class="nf" id="nf" contenteditable="plaintext-only" role="textbox" aria-label="New folder name" data-ph="New folder" autocapitalize="words" spellcheck="false"></div>
+    <div class="foot"><span id="stat">${statusTxt()}</span> · <span id="dis" role="button" tabindex="0">Disconnect</span></div>`;
+}
+function page() {
+  const s = sec(cur), p = sec(s.parentId), ks = kidsOf(cur);
+  return `<div class="nav"><div class="bk" id="bk" role="button" tabindex="0">${svg(I.left)}${esc(p ? p.name || 'Untitled' : 'Home')}</div></div>
+    <div class="ttl" id="ttl" contenteditable="plaintext-only" role="textbox" aria-label="Folder name" data-ph="Untitled" autocapitalize="words" spellcheck="false">${esc(s.name)}</div>
+    <div class="lines" id="tl">${ks.map(rowHtml).join('')}</div>
+    <div id="tap" role="button" tabindex="0" aria-label="Add a line">${ks.length ? '' : 'Tap here and start typing'}</div>`;
+}
 function render(anim) {
   if (!KEY) return renderSetup();
-  if (tab === 'page' && !sec(ui.cur)) tab = 'home';
-  day = iso(0); shell();
-  if (tab === 'search' && $('srch') && !anim) return renderList();
-  const v = $('view'), a = document.activeElement;
-  const foc = !anim && a && a.classList.contains('tx') ? { id: a.closest('[data-tid]').dataset.tid, off: caret(a) } : null;
-  hv = null; VIEWS[tab]();
-  v.classList.remove('in');
-  if (anim) { void v.offsetWidth; v.classList.add('in'); }
-  if (hv != null) { const k = tab === 'page' ? ui.cur : tab; countTo($('hv'), shown[k] || 0, hv); shown[k] = hv; }
-  if (foc) focusTask(foc.id, foc.off);
+  if (cur && !sec(cur)) cur = '';
+  busy = true; closeMenu(); view.innerHTML = cur ? page() : home(); busy = false; dirty = false;
+  view.className = '';
+  if (anim) { void view.offsetWidth; view.className = anim; }
 }
-function hero(n, cap) {
-  hv = n;
-  return `<div class="amt"><span id="hv">${shown[tab === 'page' ? ui.cur : tab] || 0}</span></div>${cap ? `<div class="cap">${cap}</div>` : ''}`;
-}
-function prune() {   // blank to-dos left behind on a list are removed when you leave it
-  if (tab === 'page') tasksOf(ui.cur).forEach(t => { if (typ(t) === 'todo' && !t.text.trim()) { t.deleted = true; touch('Tasks', t); } });
-}
-function go(t) {
-  if (!KEY) return;
-  if (t === tab) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  prune(); scrollPos[tab] = scrollY; tab = t; render(true); scrollTo(0, scrollPos[t] || 0);
-}
-function openPage(id) {
-  prune(); if (tab !== 'page') scrollPos[tab] = scrollY;
-  ui.cur = ui.last = id; tab = 'page'; saveLocal(); render(true); scrollTo(0, 0);
-}
+const editing = () => { const a = document.activeElement; return !!(a && a.isContentEditable && view.contains(a)); };
+// changes from the other device are drawn only when you're not in the middle of typing or dragging
+function flush() { if (dirty && KEY && !drag && !sw && !sm && !composing && !editing()) render(''); }
+function hint() { const t = $('tap'), l = $('tl'); if (t && l) t.textContent = l.children.length ? '' : 'Tap here and start typing'; }
 function renderSetup(msg) {
-  tab = 'home'; shell();
-  $('view').innerHTML = `<div class="setup">${ic('lock')}<h2>Connect your tasks</h2>
-    <p class="cap" style="margin:0">${esc(msg || 'Open your personal link, or paste your Apps Script link (ends in /exec). You only do this once.')}</p>
-    <input class="inp w" id="ain" type="url" placeholder="https://script.google.com/…/exec" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')connect()">
-    <button class="btn" onclick="connect()">Continue</button></div>`;
+  cur = ''; closeMenu(); view.className = '';
+  view.innerHTML = `<div class="setup"><h1 class="greet">Connect your tasks</h1>
+    <p class="cap">${esc(msg || 'Paste your Apps Script link (it ends in /exec). You only do this once on each device.')}</p>
+    <input class="inp" id="ain" type="url" placeholder="https://script.google.com/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Apps Script link" aria-describedby="aerr">
+    <p class="err" id="aerr" aria-live="polite"></p>
+    <div class="btn" id="go" role="button" tabindex="0">Continue</div></div>`;
 }
 function connect() {
   const id = idFrom($('ain').value);
-  if (!id) return toast('Paste the link that ends in /exec');
-  setKey(id); connecting = true; $('view').innerHTML = '<div class="empty">Connecting…</div>'; sync();
+  if (!id) { $('aerr').textContent = 'Paste the full link that ends in /exec'; return; }
+  setKey(id); connecting = true; view.innerHTML = '<div class="empty">Connecting…</div>'; sync();
 }
 function disconnect() {
   const n = waiting();
   if (!confirm(n ? `${n} change${n > 1 ? 's have' : ' has'} not synced and will be lost. Disconnect anyway?` : 'Disconnect this device? Your tasks stay safe in the Google Sheet.')) return;
   if (ctl) { ctl.abort(); ctl = null; }
   clearTimeout(timer); again = false; setKey('');
-  ['t_api', 't_db', 't_pending', 't_ui'].forEach(LD);
-  db = blankDb(); pending = blankPending(); ui = { cur: '', hideDone: {}, last: '' };
+  ['t_api', 't_db', 't_pending', 't_ui', 't_synced'].forEach(LD);
+  db = blankDb(); pending = blankPending(); synced = false; offline = false; loadErr = ''; cur = '';
   renderSetup();
 }
 
-/* ---------- views ---------- */
-const chk = t => `<button class="cb${t.done ? ' on' : ''}" onclick="toggle('${esc(t.id)}')" aria-label="${t.done ? 'Mark not done' : 'Mark done'}">${ic('check', 's16')}</button>`;
-const hx = t => `<button class="hx" onclick="delTask('${esc(t.id)}')" aria-label="Delete">${ic('trash', 's20')}</button>`;
-function item(t, dateToo) {
-  const td = typ(t) === 'todo', d = t.due && !t.done && dateToo ? dueInfo(t.due) : null;
-  return `<div class="row${td && t.done ? ' dn' : ''}" data-tid="${esc(t.id)}">${td ? chk(t) : ''}<button class="g" onclick="openTask('${esc(t.id)}')"><span class="nm">${esc(t.text)}</span>
-    <span class="sub">${esc(secName(t.sectionId))}${d ? ` · <span class="${d.cls}">${d.txt}</span>` : ''}</span></button>${hx(t)}</div>`;
-}
-function vHome() {
-  if (!secs().length) {
-    $('view').innerHTML = loadErr ? `<div class="empty"><b>Couldn't load</b>${esc(loadErr)}<button class="btn" onclick="ldOn();sync()">Retry</button><button class="del" onclick="disconnect()">Change link</button></div>` : '<div class="empty">Loading…</div>';
-    return;
-  }
-  const open = todos().filter(t => !t.done), dated = open.filter(t => t.due);
-  const late = dated.filter(t => dueInfo(t.due).n < 0).sort((a, b) => a.due < b.due ? -1 : 1), today = dated.filter(t => dueInfo(t.due).n === 0);
-  const pr = (s, kid) => { const n = openIn(s.id); return `<button class="row s1${kid ? ' kid' : ''}" onclick="openPage('${esc(s.id)}')">${secIc(s)}<span class="g">${esc(s.name || 'Untitled')}</span>${n ? `<span class="m">${n}</span>` : ''}${ic('right', 's16 dm')}</button>`; };
-  $('view').innerHTML = hero(open.length)
-    + `<button class="cap lg" onclick="go('due')">to do · <b>${today.length}</b> today</button>`
-    + (late.length ? `<div class="card tt"><div><b>${late.length} overdue</b><span class="sub">${esc(late[0].text)}</span></div><button class="btn sm" onclick="go('due')">View</button></div>` : '')
-    + `<div class="sec"><span>Lists</span><button onclick="openPageForm('','')">New section</button></div>`
-    + tops().map(s => `<div class="card">${pr(s)}${kidsOf(s.id).map(k => pr(k, 1)).join('')}</div>`).join('')
-    + `<button class="more" onclick="disconnect()"><span id="stat">${statusTxt()}</span> · Disconnect</button>`;
-}
-function vDue() {
-  const list = todos().filter(t => !t.done && t.due).sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : a.order - b.order);
-  const now = list.filter(t => dueInfo(t.due).n <= 0), groups = [];
-  list.forEach(t => { const d = dueInfo(t.due), k = d.n < 0 ? 'Overdue' : d.txt; let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k, items: [] }); g.items.push(t); });
-  $('view').innerHTML = hero(now.length, now.length ? 'due today or earlier' : 'Nothing due today')
-    + groups.map(g => `<div class="sec"><span class="${g.k === 'Overdue' ? 'oc' : ''}">${g.k}</span><span>${g.items.length}</span></div><div class="card">${g.items.map(t => item(t, g.k === 'Overdue')).join('')}</div>`).join('')
-    + (list.length ? '' : '<div class="empty"><b>No dates set</b>To-dos with a date show up here</div>');
-}
-function vSearch() {
-  $('view').innerHTML = `<div class="search">${ic('search')}<input class="inp" id="srch" type="search" placeholder="Search" value="${esc(q)}" oninput="q=this.value;renderList()" autocomplete="off" enterkeyhint="search"></div><div id="res"></div>`;
-  renderList();
-}
-function renderList() {
-  const ql = q.trim().toLowerCase();
-  const html = pages().map(s => {
-    const l = tasksOf(s.id).filter(t => t.text.trim() && (ql ? (t.text + ' ' + s.name).toLowerCase().includes(ql) : typ(t) === 'todo' && !t.done));
-    return l.length ? `<div class="sec"><button onclick="openPage('${esc(s.id)}')">${esc(s.name || 'Untitled')}</button><span>${l.length}</span></div><div class="card">${l.map(t => item(t, true)).join('')}</div>` : '';
-  }).join('');
-  $('res').innerHTML = html || `<div class="empty"><b>${ql ? 'No matches' : 'Nothing to do'}</b></div>`;
-}
-function vDone() {
-  const l = todos().filter(t => t.done).sort((a, b) => b.updatedAt - a.updatedAt);
-  $('view').innerHTML = hero(l.length, l.length ? 'completed' : 'Nothing completed yet')
-    + (l.length ? `<div class="card" style="margin-top:24px">${l.map(t => item(t)).join('')}</div><button class="del" onclick="clearDone()">Clear completed</button>` : '');
-}
-function blk(b) {
-  const t = typ(b), td = t === 'todo', d = td && b.due ? dueInfo(b.due) : null, id = esc(b.id);
-  return `<div class="row blk ${t}${t[0] === 'h' ? ' hd' : ''}${td && b.done ? ' dn' : ''}" data-tid="${id}"${b.indent ? ` style="padding-left:${20 + b.indent * 28}px"` : ''}>${td ? chk(b) : ''}<div class="g"><div class="tx" contenteditable="plaintext-only" role="textbox" spellcheck="false" data-ph="${PH[t]}">${esc(b.text)}</div>${d ? `<button class="sub${b.done ? '' : ' ' + d.cls}" onclick="openTask('${id}')">${b.done ? dShort(b.due) : d.txt}</button>` : ''}</div>${hx(b)}<button class="grip" aria-label="Options, or drag to move">${ic('dots', 's20')}</button></div>`;
-}
-function vPage() {
-  const s = sec(ui.cur), dn = doneIn(s.id).length, hide = ui.hideDone[s.id];
-  const list = tasksOf(s.id).filter(b => !(hide && typ(b) === 'todo' && b.done));
-  $('view').innerHTML = hero(openIn(s.id), `to do${dn ? ` · ${dn} done` : ''}`)
-    + `<div id="list">${list.map(blk).join('')}</div>`
-    + (list.length ? '' : '<div class="empty"><b>Nothing here</b>Tap + to add one</div>')
-    + `<button class="more" onclick="addInline()">Add a to-do</button>`
-    + (dn ? `<button class="more" style="padding-top:12px" onclick="togHide()">${hide ? 'Show' : 'Hide'} completed · ${dn}</button>` : '');
-}
-function togHide() { ui.hideDone[ui.cur] = !ui.hideDone[ui.cur]; saveLocal(); render(false); }
+/* ---------- moving around ---------- */
+function openFolder(id) { if (!sec(id)) return; prune(id); cur = id; render('sl'); scrollTo(0, 0); }
+function goBack() { const s = sec(cur); cur = s ? s.parentId || '' : ''; render('sr'); scrollTo(0, 0); }
 
 /* ---------- caret ---------- */
-function caret(el) { const s = getSelection(); if (!s.rangeCount) return 0; const r0 = s.getRangeAt(0); if (!el.contains(r0.endContainer)) return 0; const r = r0.cloneRange(); r.selectNodeContents(el); r.setEnd(r0.endContainer, r0.endOffset); return r.toString().length; }
-function setCaret(el, off) { el.focus(); const s = getSelection(), r = document.createRange(), n = el.firstChild; if (n && n.nodeType === 3) r.setStart(n, Math.min(off, n.textContent.length)); else r.setStart(el, 0); r.collapse(true); s.removeAllRanges(); s.addRange(r); }
-function focusTask(id, off) { const el = document.querySelector(`#list [data-tid="${id}"] .tx`); if (el) setCaret(el, off); }
+function caret(el) {
+  const s = getSelection(); if (!s.rangeCount) return el.textContent.length;
+  const r0 = s.getRangeAt(0); if (!el.contains(r0.endContainer)) return el.textContent.length;
+  const r = r0.cloneRange(); r.selectNodeContents(el); r.setEnd(r0.endContainer, r0.endOffset); return r.toString().length;
+}
+function put(el, off) {
+  el.focus();
+  const r = document.createRange(), nd = el.firstChild;
+  if (nd && nd.nodeType === 3) r.setStart(nd, Math.min(off, nd.length)); else r.setStart(el, 0);
+  r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+function focusLine(id, off) { const r = rowOf(id), el = r && r.querySelector('.tx'); if (el) put(el, off); }
 
-/* ---------- task actions ---------- */
-function renumber(list) { list.forEach((x, i) => { const o = (i + 1) * 10; if (x.order !== o) { x.order = o; touch('Tasks', x); } }); }
-function insertBlock(sid, ref, where, props) {
-  const full = tasksOf(sid);
-  const b = Object.assign({ id: uid(), sectionId: sid, text: '', done: false, indent: ref ? ref.indent : 0, order: 0, due: '', type: 'todo', deleted: false }, props);
-  let i = full.length;
-  if (ref) { i = full.findIndex(x => x.id === ref.id); if (where === 'after') i++; }
-  const lo = i ? full[i - 1].order : 0, hi = i < full.length ? full[i].order : lo + 20;
-  db.Tasks.push(b); full.splice(i, 0, b);
-  b.order = (lo + hi) / 2; touch('Tasks', b);
-  if (hi - lo < .01) renumber(full);
-  return b;
+/* ---------- order ---------- */
+function mid(c, i) {   // an order value that lands at position i in the list c
+  const lo = i ? c[i - 1].o.order : (c.length ? c[0].o.order - 20 : 0), hi = i < c.length ? c[i].o.order : lo + 20;
+  if (hi - lo < 1e-4) tight = true;
+  return (lo + hi) / 2;
 }
-function addInline() { const b = insertBlock(ui.cur, null, 'end', {}); render(false); focusTask(b.id, 0); }
-function toggle(id) {
-  const b = byId(id); if (!b) return;
-  b.done = !b.done; touch('Tasks', b); render(false);
-  if (b.done && (tab !== 'page' || ui.hideDone[ui.cur])) toast('Completed', () => { const x = byId(id); if (x) { x.done = false; touch('Tasks', x); render(false); } });
+function saveOrder(box) {   // the screen order becomes the saved order
+  [...box.children].forEach((r, j) => {
+    const o = obj(r.dataset.k, r.dataset.id), v = (j + 1) * 10;
+    if (o && o.order !== v) { o.order = v; if (o.updatedAt) touch(kindOf(r.dataset.k), o); }
+  });
+  saveLocal();
 }
-function removeAll(list, msg) {
-  const ids = list.map(t => t.id);
-  list.forEach(t => { t.deleted = true; touch('Tasks', t); });
-  render(false);
-  toast(msg, () => { db.Tasks.forEach(t => { if (ids.includes(t.id)) { t.deleted = false; touch('Tasks', t); } }); render(false); });
-}
-function delTask(id) { const b = byId(id); if (b) removeAll([b], 'Deleted'); }
-function clearDone(sid) { const l = sid ? doneIn(sid) : todos().filter(t => t.done); if (l.length) removeAll(l, `Cleared ${l.length}`); }
-function setType(b, ty, off) {
-  b.type = ty; if (ty !== 'todo') { b.done = false; b.due = ''; } if (ty[0] === 'h') b.indent = 0;
-  touch('Tasks', b); render(false); if (off != null) focusTask(b.id, off);
-}
-function applyOrder(visIds) {   // hidden completed items keep their place after the item above them
-  const full = tasksOf(ui.cur), vis = new Set(visIds), lead = [], fol = {}; let last = null;
-  full.forEach(b => { if (vis.has(b.id)) { last = b.id; fol[last] = []; } else (last ? fol[last] : lead).push(b); });
-  const out = [...lead];
-  visIds.forEach(id => { const b = full.find(x => x.id === id); if (b) out.push(b, ...(fol[id] || [])); });
-  renumber(out);
-}
-function parseLine(l, def) {
-  let m;
-  if ((m = l.match(/^\s*(?:[-*]\s*)?\[([ xX]?)\]\s*(.*)$/))) return { type: 'todo', done: /x/i.test(m[1]), text: m[2] };
-  if ((m = l.match(/^\s*(#{1,3})\s+(.*)$/))) return { type: 'h' + m[1].length, done: false, text: m[2] };
-  return { type: def, done: false, text: l.replace(/^\s*[-*•]\s+/, '').trim() };
-}
+function settle() { if (tight) { tight = false; saveOrder($('tl')); } }
 
-/* ---------- shared sheet parts: due date and list ---------- */
-const xBtn = () => `<button class="rb" onclick="closeSheet()" aria-label="Close">${ic('x')}</button>`;
-const dueHtml = () => `<div class="lab">Due</div><div class="seg" id="dueS"><button onclick="setDue('')">None</button><button onclick="setDue(iso(0))">Today</button><button onclick="setDue(iso(1))">Tomorrow</button>
-  <label><span id="dueL">Pick</span><input type="date" id="dueI" onclick="try{this.showPicker()}catch(_){}" onchange="setDue(this.value)" aria-label="Pick a date"></label></div>`;
-const listHtml = () => `<div class="lab">List</div><div class="chips" id="lst">${pages().map(s => `<button class="chip" data-s="${esc(s.id)}" onclick="setList('${esc(s.id)}')">${secIc(s)}${esc(s.name || 'Untitled')}</button>`).join('')}</div>`;
-function paintDue(v) {
-  const s = $('dueS'); if (!s) return;
-  const a = iso(0), b = iso(1), c = !!v && v !== a && v !== b;
-  [!v, v === a, v === b, c].forEach((on, i) => s.children[i].classList.toggle('on', on));
-  $('dueL').textContent = c ? dShort(v) : 'Pick'; if ($('dueI').value !== (v || '')) $('dueI').value = v || '';
+/* ---------- lines ---------- */
+function addLine() {
+  const c = kidsOf(cur), l = c[c.length - 1];
+  let n = l && l.k === 'T' && !l.o.text.trim() ? l.o : null;
+  if (!n) { n = blank(); n.order = l ? l.o.order + 10 : 10; db.Tasks.push(n); $('tl').insertAdjacentHTML('beforeend', rowHtml({ k: 'T', o: n })); }
+  $('tap').textContent = ''; focusLine(n.id, 0);
 }
-function paintList(id, jump) {
-  const l = $('lst'); if (!l) return;
-  [...l.children].forEach(c => { const on = c.dataset.s === id; c.classList.toggle('on', on); if (on && jump) l.scrollLeft = c.offsetLeft - l.offsetLeft - 20; });
-}
-function setDue(v) {
-  if (add) { add.due = v || ''; paintDue(add.due); return; }
-  const b = tk && byId(tk.id); if (!b) return;
-  b.due = v || ''; touch('Tasks', b); paintDue(b.due); render(false);
-}
-function setList(id) {
-  if (add) { add.sid = id; paintList(id); return; }
-  const b = tk && byId(tk.id); if (!b || b.sectionId === id) return;
-  const l = tasksOf(id);
-  b.order = (l.length ? l[l.length - 1].order : 0) + 10; b.sectionId = id; b.indent = 0;
-  touch('Tasks', b); paintList(id); render(false); toast('Moved to ' + secName(id));
-}
-
-/* ---------- add ---------- */
-function openAdd() {
-  if (!KEY || !secs().length) return;
-  const f = tops()[0], inbox = pages().find(s => /inbox/i.test(s.name)) || (f && (kidsOf(f.id)[0] || f)) || pages()[0];
-  tk = pf = null;
-  add = { sid: tab === 'page' ? ui.cur : sec(ui.last) ? ui.last : inbox.id, due: tab === 'due' ? iso(0) : '' };
-  openSheet(`<div class="shd">${xBtn()}<span>New to-do</span><span></span></div>
-    <input class="inp mt" id="a_t" placeholder="What needs doing" autocomplete="off" enterkeyhint="done" oninput="addPaint()" onpaste="addPaste(event)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();addGo(1)}">
-    ${dueHtml()}${listHtml()}
-    <button class="btn no" id="a_go" style="margin-top:20px" onclick="addGo()">Add</button>`);
-  paintDue(add.due); paintList(add.sid, 1);
-  $('a_t').focus({ preventScroll: true });
-}
-function addPaint() { $('a_go').classList.toggle('no', !$('a_t').value.trim()); }
-function addGo(stay) {   // Return adds and stays open for the next one; the Add button adds and closes
-  const i = $('a_t'), text = i.value.trim();
-  if (!text) return stay ? closeSheet() : toast('Type a to-do');
-  insertBlock(add.sid, null, 'end', { text, due: add.due });
-  ui.last = add.sid; saveLocal(); toast('Added to ' + secName(add.sid));
-  if (stay) { i.value = ''; addPaint(); } else closeSheet();
-  render(false);
-}
-function addPaste(e) {
-  const l = (e.clipboardData.getData('text/plain') || '').split(/\r?\n/).filter(x => x.trim());
-  if (l.length < 2) return;
-  e.preventDefault();
-  l.forEach(x => insertBlock(add.sid, null, 'end', { text: parseLine(x, 'todo').text, due: add.due }));
-  toast('Added ' + l.length); render(false);
-}
-
-/* ---------- task details ---------- */
-function openTask(id, fresh) { if (!byId(id)) return; add = pf = null; tk = { id, fresh: !!fresh }; drawTask(); }
-function drawTask() {
-  const b = byId(tk.id); if (!b) return closeSheet();
-  const t = typ(b);
-  openSheet(`<div class="shd">${xBtn()}<span>${t === 'todo' ? 'To-do' : t === 'text' ? 'Text' : 'Heading'}</span><button class="tbtn" onclick="closeSheet()">Done</button></div>
-    <textarea class="inp mt" id="k_t" rows="1" placeholder="${PH[t]}" enterkeyhint="done" oninput="taskText(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();this.blur()}">${esc(b.text)}</textarea>
-    ${t === 'todo' ? dueHtml() : ''}${listHtml()}
-    <div class="lab">Type</div><div class="seg">${TYPES.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="taskType('${k}')">${l}</button>`).join('')}</div>
-    ${t[0] === 'h' ? '' : `<div class="row" style="margin-top:8px"><span class="g mu">Indent</span><button class="mini" onclick="indent(-1)" aria-label="Less indent">${ic('minus', 's20')}</button><span class="m" id="k_i" style="width:16px;text-align:center">${b.indent}</span><button class="mini" onclick="indent(1)" aria-label="More indent">${ic('plus', 's20')}</button></div>`}
-    <button class="del" onclick="const i=tk.id;closeSheet();delTask(i)">Delete</button>`);
-  paintDue(b.due); paintList(b.sectionId, 1); fit($('k_t'));
-}
-function fit(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
-function taskText(el) { const b = byId(tk.id); if (!b) return; b.text = el.value; touch('Tasks', b); fit(el); render(false); }
-function taskType(t) {
-  const b = byId(tk.id); if (!b) return;
-  if (tk.fresh) { closeSheet(); setType(b, t, 0); return; }
-  setType(b, t); drawTask();
-}
-function indent(d) {
-  const b = byId(tk.id); if (!b) return;
-  const n = Math.max(0, Math.min(2, b.indent + d)); if (n === b.indent) return;
-  b.indent = n; touch('Tasks', b); $('k_i').textContent = n; render(false);
-}
-
-/* ---------- lists: create, rename, icon, order, delete ---------- */
-function openPageForm(id, parentId) {
-  const s = id ? sec(id) : null; if (id && !s) return;
-  add = tk = null;
-  pf = { id: id || '', parentId: s ? s.parentId : parentId || '', icon: s ? s.icon || '📄' : parentId ? 'i:file' : 'i:folder' };
-  const chev = ic('right', 's16 dm'), act = (l, fn) => `<button class="row s1" onclick="${fn}"><span class="g">${l}</span>${chev}</button>`, i = esc(id || ''), n = s ? doneIn(s.id).length : 0;
-  openSheet(`<div class="shd">${xBtn()}<span>${s ? 'Edit list' : parentId ? 'New list' : 'New section'}</span><span></span></div>
-    <input class="inp mt" id="f_n" value="${esc(s ? s.name : '')}" placeholder="Name" autocomplete="off" autocapitalize="words" enterkeyhint="done" onkeydown="if(event.key==='Enter')savePage()">
-    <div class="lab">Icon</div><div class="tiles" id="f_i">${PICK.map(k => `<button class="tile" data-k="${k}" onclick="pickIcon('i:${k}')" aria-label="${k}">${ic(k)}</button>`).join('')}</div>
-    <input class="inp" id="f_e" style="margin-top:8px" value="${icName(pf.icon) ? '' : esc(pf.icon)}" placeholder="Or type an emoji" autocomplete="off" oninput="emojiIcon(this)">
-    <button class="btn" style="margin-top:16px" onclick="savePage()">${s ? 'Save' : 'Create'}</button>
-    ${s ? `<div style="margin-top:8px">${s.parentId ? '' : act('Add a list inside', `openPageForm('','${i}')`)}${act('Move up', `moveSec('${i}',-1)`)}${act('Move down', `moveSec('${i}',1)`)}${n ? act('Clear completed · ' + n, `closeSheet();clearDone('${i}')`) : ''}</div>
-      <button class="del" onclick="delSec('${i}')">Delete ${s.parentId ? 'list' : 'section'}</button>` : ''}`);
-  paintIcon();
-  if (!s) $('f_n').focus({ preventScroll: true });
-}
-function paintIcon() { const n = icName(pf.icon); [...$('f_i').children].forEach(b => b.classList.toggle('on', b.dataset.k === n)); }
-function pickIcon(k) { pf.icon = k; $('f_e').value = ''; paintIcon(); }
-function emojiIcon(el) {
-  const v = el.value.trim(); if (!v) return;
-  pf.icon = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter().segment(v)].pop().segment : [...v].pop();
-  paintIcon();
-}
-function savePage() {
-  const name = $('f_n').value.trim(); if (!name) return toast('Enter a name');
-  let s = pf.id ? sec(pf.id) : null;
-  if (s) { s.name = name; s.icon = pf.icon; touch('Sections', s); closeSheet(); render(false); return; }
-  const sib = secs().filter(x => (x.parentId || '') === pf.parentId);
-  s = { id: uid(), name, icon: pf.icon, parentId: pf.parentId, order: sib.length ? Math.max(...sib.map(x => x.order)) + 1 : 1, deleted: false };
-  db.Sections.push(s); touch('Sections', s); closeSheet(); openPage(s.id);
-}
-function moveSec(id, d) {
-  const s = sec(id); if (!s) return;
-  const sib = s.parentId ? kidsOf(s.parentId) : tops(), i = sib.indexOf(s), j = i + d;
-  if (j < 0 || j >= sib.length) return toast(d < 0 ? 'Already first' : 'Already last');
-  [sib[i], sib[j]] = [sib[j], sib[i]];
-  sib.forEach((x, k) => { if (x.order !== k + 1) { x.order = k + 1; touch('Sections', x); } });
-  render(false); toast(d < 0 ? 'Moved up' : 'Moved down');
-}
-function delSec(id) {
-  const s = sec(id); if (!s) return;
-  const all = [s, ...kidsOf(id)], n = all.reduce((a, x) => a + tasksOf(x.id).length, 0);
-  if (!confirm(`Delete "${s.name || 'Untitled'}"${all.length > 1 ? ` and the ${all.length - 1} inside it` : ''}?\n${n} item${n === 1 ? '' : 's'} will be removed.`)) return;
-  all.forEach(x => { tasksOf(x.id).forEach(t => { t.deleted = true; touch('Tasks', t); }); x.deleted = true; touch('Sections', x); });
-  closeSheet(); tab = 'home'; render(true); scrollTo(0, 0);
-}
-
-/* ---------- typing on a list ---------- */
-const view = $('view');
-const taskEl = el => byId(el.closest('[data-tid]').dataset.tid);
-view.addEventListener('compositionstart', () => composing = true);
-view.addEventListener('compositionend', () => composing = false);
-view.addEventListener('input', e => {
-  const el = e.target; if (!el.classList.contains('tx')) return;
-  const b = taskEl(el), txt = el.textContent; if (!b) return;
-  for (const [re, ty] of MD) if (re.test(txt)) { b.text = txt.replace(re, ''); setType(b, ty, 0); return; }
-  if (txt === '/') { b.text = ''; touch('Tasks', b); el.textContent = ''; el.blur(); openTask(b.id, 1); return; }
-  b.text = txt; touch('Tasks', b);
-});
-view.addEventListener('keydown', e => {
-  const el = e.target; if (!el.classList.contains('tx') || e.isComposing) return;
-  const b = taskEl(el); if (!b) return;
-  const rows = [...$('list').children], i = rows.indexOf(el.closest('.row')), off = caret(el), k = e.key, mod = e.metaKey || e.ctrlKey, ty = typ(b), txt = el.textContent;
-  if (k === 'Escape') { el.blur(); return; }
-  if (k === 'Enter' && mod) { e.preventDefault(); ty === 'todo' ? toggle(b.id) : setType(b, 'todo', off); return; }
-  if (k === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    if (!txt && ty === 'todo') {   // Return on a blank to-do: step out, or finish adding
-      if (b.indent) { b.indent--; touch('Tasks', b); render(false); focusTask(b.id, 0); }
-      else { el.blur(); b.deleted = true; touch('Tasks', b); render(false); }
-      return;
-    }
-    const nt = ty === 'todo' ? 'todo' : 'text';
-    if (off === 0 && txt) { insertBlock(ui.cur, b, 'before', { type: nt }); render(false); focusTask(b.id, 0); return; }
-    b.text = txt.slice(0, off); touch('Tasks', b);
-    const n = insertBlock(ui.cur, b, 'after', { type: nt, text: txt.slice(off) });
-    render(false); focusTask(n.id, 0); return;
+function resetRow(r) { r.style.transform = ''; r.style.opacity = ''; }
+function delRow(r) {
+  const k = r.dataset.k, o = obj(k, r.dataset.id); if (!o) return resetRow(r);
+  if (k === 'T' && !o.updatedAt) { gone(o); r.remove(); hint(); return; }
+  const hit = [];
+  if (k === 'T') hit.push(['Tasks', o]);
+  else {
+    const all = [o, ...secs().filter(s => s.parentId === o.id)], ts = db.Tasks.filter(t => !t.deleted && all.some(s => s.id === t.sectionId));
+    if ((ts.length || all.length > 1) && !confirm(`Delete "${o.name || 'Untitled'}" and everything in it?`)) return resetRow(r);
+    ts.forEach(t => hit.push(['Tasks', t])); all.forEach(s => hit.push(['Sections', s]));
   }
-  if (k === 'Tab') {
-    e.preventDefault(); if (ty[0] === 'h') return;
-    const n = Math.max(0, Math.min(2, b.indent + (e.shiftKey ? -1 : 1)));
-    if (n !== b.indent) { b.indent = n; touch('Tasks', b); render(false); focusTask(b.id, off); }
+  hit.forEach(([kd, x]) => { x.deleted = true; touch(kd, x); });
+  closeMenu(); r.classList.add('out'); setTimeout(() => { r.remove(); hint(); }, 180);
+  const ids = hit.map(([kd, x]) => [kd, x.id]);
+  toast(k === 'T' ? 'Deleted' : 'Deleted ' + (o.name || 'folder'), () => {
+    ids.forEach(([kd, id]) => { const x = db[kd].find(y => y.id === id); if (x) { x.deleted = false; touch(kd, x); } });
+    render('');
+  });
+}
+
+/* ---------- slash menu ---------- */
+const CMDS = [{ k: 'imp', keys: ['imp', 'important'], h: '/imp' }, { k: 'date', keys: ['date', 'due'], h: '/date' }, { k: 'done', keys: ['done'], h: '/done' },
+  { k: 'folder', keys: ['folder'], h: '/folder' }, { k: 'today', keys: ['today'], typed: 1, h: '/today' }, { k: 'tomorrow', keys: ['tomorrow', 'tmrw'], typed: 1, h: '/tomorrow' }];
+const label = (k, n) => ({ imp: n.imp ? 'Not important' : 'Important', date: n.due ? 'Change date' : 'Date', done: n.done ? 'Not done' : 'Done', folder: 'Make it a folder', today: 'Today', tomorrow: 'Tomorrow' }[k]);
+function dateItems(n) {
+  const a = [{ l: 'Today', v: iso(0) }, { l: 'Tomorrow', v: iso(1) }];
+  for (let k = 2; k < 7; k++) { const d = day(k); a.push({ l: WD[d.getDay()] + ' ' + d.getDate(), v: iso(k) }); }
+  a.push({ k: 'pick', v: n.due || '' });
+  if (n.due) a.push({ l: 'No date', v: '' });
+  return a;
+}
+function closeMenu() { sm = null; mn.hidden = true; }
+function drawMenu() {
+  const row = sm && rowOf(sm.id); if (!row) return closeMenu();
+  mn.className = sm.mode;
+  mn.innerHTML = sm.items.map((it, i) => it.k === 'pick'
+    ? `<label class="mi pk${i === sm.hi ? ' hi' : ''}" data-i="${i}">Pick a date<input type="date" id="dp" value="${esc(it.v)}" aria-label="Pick a date"></label>`
+    : `<div class="mi${i === sm.hi ? ' hi' : ''}" role="option" aria-selected="${i === sm.hi}" data-i="${i}"><span>${esc(it.l)}</span>${it.h ? `<span class="hk">${it.h}</span>` : ''}</div>`).join('');
+  mn.hidden = false;
+  // under the line, or above it when the keyboard would cover it
+  const rb = row.getBoundingClientRect(), bt = document.body.getBoundingClientRect().top, vv = window.visualViewport;
+  const vt = vv ? vv.offsetTop : 0, vb = vv ? vv.offsetTop + vv.height : innerHeight, h = mn.offsetHeight;
+  const above = rb.bottom + 6 + h > vb - 8 && rb.top - 6 - h > vt + 8;
+  mn.style.top = Math.round((above ? rb.top - 6 - h : rb.bottom + 6) - bt) + 'px';
+}
+function slash(el, n) {
+  const off = caret(el), m = el.textContent.slice(0, off).match(/(^|\s)\/([a-z]*)$/i);
+  if (!m) return closeMenu();
+  const q = m[2].toLowerCase(), s = sec(cur), top = !!s && !s.parentId;
+  const items = CMDS.filter(x => (q || !x.typed) && (x.k !== 'folder' || top) && x.keys.some(k => k.startsWith(q))).map(x => ({ k: x.k, l: label(x.k, n), h: x.h }));
+  if (!items.length) return closeMenu();
+  sm = { id: n.id, mode: 'cmd', items, hi: 0, from: off - q.length - 1, to: off }; drawMenu();
+}
+function choose(i) {
+  const s = sm, n = s && task(s.id), it = s && s.items[i], row = n && rowOf(n.id);
+  if (!n || !it || !row) return closeMenu();
+  const el = row.querySelector('.tx');
+  if (s.mode === 'date') {
+    if (it.k === 'pick') { const dp = $('dp'); try { dp.showPicker(); } catch (e) { dp.focus(); } return; }
+    closeMenu(); n.due = it.v; touch('Tasks', n); paintRow(row, n);
+    if (s.off != null) put(el, s.off);
     return;
   }
-  if (k === 'Backspace' && off === 0 && getSelection().isCollapsed) {
-    if (b.indent > 0) { e.preventDefault(); b.indent--; touch('Tasks', b); render(false); focusTask(b.id, 0); return; }
-    if (ty !== 'text' && txt) { e.preventDefault(); setType(b, 'text', 0); return; }
-    const prev = rows[i - 1]; if (!prev && txt) return;
+  let t = n.text.slice(0, s.from) + n.text.slice(s.to);
+  if (s.to >= n.text.length) t = t.replace(/\s+$/, '');
+  n.text = t; const off = Math.min(s.from, t.length);
+  closeMenu();
+  if (it.k === 'folder') {
+    const f = { id: uid(), name: t.trim() || 'Untitled', icon: '', parentId: cur, order: n.order, deleted: false };
+    gone(n); db.Sections.push(f); touch('Sections', f); render(''); return;
+  }
+  if (it.k === 'imp') n.imp = !n.imp;
+  if (it.k === 'done') n.done = !n.done;
+  if (it.k === 'today') n.due = iso(0);
+  if (it.k === 'tomorrow') n.due = iso(1);
+  touch('Tasks', n); el.textContent = t; paintRow(row, n); put(el, off);
+  if (it.k === 'date') { sm = { id: n.id, mode: 'date', items: dateItems(n), hi: 0, off }; drawMenu(); }
+}
+mn.addEventListener('click', e => {
+  e.stopPropagation();
+  const m = e.target.closest('.mi'); if (!m) return;
+  if (m.classList.contains('pk')) { if (e.target.id === 'dp') { try { e.target.showPicker(); } catch (_) {} } return; }
+  choose(+m.dataset.i);
+});
+mn.addEventListener('change', e => {
+  if (e.target.id !== 'dp' || !sm) return;
+  const n = task(sm.id), row = n && rowOf(n.id), v = e.target.value || '';
+  closeMenu(); if (!n || !row) return;
+  n.due = v; touch('Tasks', n); paintRow(row, n);
+});
+document.addEventListener('mousedown', e => {   // keep the caret where it is when using the menu or a row's buttons
+  const t = e.target; if (!t.closest) return;
+  if (t.closest('.grip,.xb') || (t.closest('#mn') && !t.closest('.pk'))) e.preventDefault();
+});
+document.addEventListener('click', e => { if (sm && !(e.target.closest && e.target.closest('.tx'))) closeMenu(); });
+
+/* ---------- taps ---------- */
+view.addEventListener('click', e => {
+  const t = e.target, r = t.closest('.row');
+  if (t.closest('#go')) return connect();
+  if (t.closest('#retry')) { loadErr = ''; render(''); return sync(); }
+  if (t.closest('#dis')) return disconnect();
+  if (t.closest('.grip')) return;
+  if (t.closest('.xb')) return delRow(r);
+  if (t.closest('.du')) {
+    e.stopPropagation();
+    const n = task(r.dataset.id); if (!n) return;
+    if (sm && sm.id === n.id && sm.mode === 'date') return closeMenu();
+    sm = { id: n.id, mode: 'date', items: dateItems(n), hi: -1, off: null }; return drawMenu();
+  }
+  if (r && r.dataset.k === 'S') { if (!dragged) openFolder(r.dataset.id); return; }
+  if (t.closest('#bk')) return goBack();
+  if (t.closest('#tap')) return addLine();
+  if (r && !t.closest('.tx')) { const el = r.querySelector('.tx'); put(el, el.textContent.length); }
+});
+
+/* ---------- typing ---------- */
+view.addEventListener('compositionstart', () => composing = true);
+view.addEventListener('compositionend', () => composing = false);
+view.addEventListener('focusin', e => {
+  const el = e.target;
+  if (sm && el.classList && el.classList.contains('tx') && el.closest('.row').dataset.id !== sm.id) closeMenu();
+});
+view.addEventListener('focusout', e => {
+  const el = e.target; if (busy || !el.classList) return;
+  if (el.id === 'ttl') { const s = sec(cur); if (s && !el.textContent.trim()) { s.name = 'Untitled'; el.textContent = 'Untitled'; touch('Sections', s); } }
+  else if (el.classList.contains('tx')) {
+    const r = el.closest('.row'), n = r && task(r.dataset.id);
+    if (n && !n.text.trim() && !(sm && sm.id === n.id)) { gone(n); r.remove(); hint(); }
+  }
+  setTimeout(flush, 0);
+});
+view.addEventListener('input', e => {
+  const el = e.target; if (!el.isContentEditable) return;
+  if (!el.textContent) el.innerHTML = '';
+  if (el.id === 'ttl') { const s = sec(cur); if (s) { s.name = el.textContent; touch('Sections', s); } return; }
+  if (el.classList.contains('tx')) {
+    const n = task(el.closest('.row').dataset.id); if (!n) return;
+    n.text = el.textContent; touch('Tasks', n); slash(el, n);
+  }
+});
+view.addEventListener('keydown', e => {
+  const el = e.target, k = e.key; if (e.isComposing || !el.classList) return;
+  if (el.id === 'ain') { if (k === 'Enter') connect(); else $('aerr').textContent = ''; return; }
+  if (el.id === 'nf') {
+    if (k === 'Enter') {
+      e.preventDefault();
+      const v = el.textContent.trim(); if (!v) return;
+      const t = topList(), f = { id: uid(), name: v, icon: '', parentId: '', order: (t.length ? t[t.length - 1].o.order : 0) + 10, deleted: false };
+      db.Sections.push(f); touch('Sections', f); cur = f.id; render('sl'); scrollTo(0, 0); addLine();
+    }
+    if (k === 'Escape') { el.innerHTML = ''; el.blur(); }
+    return;
+  }
+  if (el.id === 'ttl') { if (k === 'Enter') { e.preventDefault(); addLine(); } if (k === 'Escape') el.blur(); return; }
+  if (!el.classList.contains('tx')) return;
+  const row = el.closest('.row'), n = task(row.dataset.id); if (!n) return;
+  if (sm && sm.id === n.id) {
+    const L = sm.items.length, dm = sm.mode === 'date';
+    if (k === 'ArrowDown' || (dm && k === 'ArrowRight')) { e.preventDefault(); sm.hi = (sm.hi + 1) % L; return drawMenu(); }
+    if (k === 'ArrowUp' || (dm && k === 'ArrowLeft')) { e.preventDefault(); sm.hi = (sm.hi + L - 1) % L; return drawMenu(); }
+    if (k === 'Enter' || k === 'Tab') { e.preventDefault(); return choose(Math.max(0, sm.hi)); }
+    if (k === 'Escape') { e.preventDefault(); return closeMenu(); }
+  }
+  const off = caret(el), mod = e.metaKey || e.ctrlKey;
+  if (k === 'Escape') { el.blur(); return; }
+  if (k === 'Enter') {   // Return = a new line
     e.preventDefault();
-    const p = prev && byId(prev.dataset.tid), L = p ? p.text.length : 0;
-    if (p && txt) { p.text += txt; touch('Tasks', p); }
-    b.deleted = true; touch('Tasks', b); render(false); if (p) focusTask(p.id, L);
+    const txt = el.textContent; if (!txt.trim()) return;
+    const c = kidsOf(cur), i = c.findIndex(x => x.o === n), nx = blank();
+    if (off === 0) { nx.order = mid(c, i); db.Tasks.push(nx); row.insertAdjacentHTML('beforebegin', rowHtml({ k: 'T', o: nx })); }
+    else {
+      const rest = txt.slice(off);
+      if (rest) { n.text = txt.slice(0, off); touch('Tasks', n); el.textContent = n.text; }
+      nx.text = rest; nx.order = mid(c, i + 1); db.Tasks.push(nx);
+      if (rest) touch('Tasks', nx);
+      row.insertAdjacentHTML('afterend', rowHtml({ k: 'T', o: nx }));
+    }
+    settle(); focusLine(nx.id, 0); return;
+  }
+  if (k === 'Backspace' && off === 0 && getSelection().isCollapsed) {
+    const pv = row.previousElementSibling, pn = pv && pv.dataset.k === 'T' ? task(pv.dataset.id) : null;
+    if (pn) {
+      e.preventDefault();
+      const ptx = pv.querySelector('.tx'), len = pn.text.length;
+      if (n.text) { pn.text += n.text; touch('Tasks', pn); ptx.textContent = pn.text; }
+      busy = true; put(ptx, len); gone(n); row.remove(); busy = false; closeMenu();
+    } else if (!n.text) { e.preventDefault(); el.blur(); }
     return;
   }
   if (k === 'ArrowUp' || k === 'ArrowDown') {
-    const d = k === 'ArrowUp' ? -1 : 1, to = rows[i + d];
-    if (mod && e.shiftKey) {
-      e.preventDefault(); if (!to) return;
-      const ids = rows.map(x => x.dataset.tid); [ids[i], ids[i + d]] = [ids[i + d], ids[i]];
-      applyOrder(ids); render(false); focusTask(b.id, off); return;
+    const up = k === 'ArrowUp', sib = up ? row.previousElementSibling : row.nextElementSibling;
+    if (mod && e.shiftKey) {   // ⌘⇧↑ / ⌘⇧↓ moves the line
+      e.preventDefault(); if (!sib) return;
+      if (up) row.after(sib); else row.before(sib);
+      saveOrder(row.parentElement); return;
     }
-    if (!mod && !e.shiftKey && !e.altKey && to) { e.preventDefault(); setCaret(to.querySelector('.tx'), off); }
+    if (mod || e.shiftKey || e.altKey || !sib || sib.dataset.k !== 'T') return;
+    const s = getSelection(), rr = s.rangeCount ? s.getRangeAt(0).getBoundingClientRect() : null, er = el.getBoundingClientRect();
+    const edge = !rr || !rr.height || (up ? rr.top - er.top < rr.height * .8 : er.bottom - rr.bottom < rr.height * .8);
+    if (edge) { e.preventDefault(); const tx = sib.querySelector('.tx'); put(tx, Math.min(off, tx.textContent.length)); }
   }
 });
 view.addEventListener('paste', e => {
-  const el = e.target.closest && e.target.closest('.tx'); if (!el) return;
-  const lines = (e.clipboardData.getData('text/plain') || '').split(/\r?\n/).filter(l => l.trim());
-  if (lines.length < 2) return;
+  const t = e.target.nodeType === 1 ? e.target : e.target.parentElement, ed = t && t.closest('[contenteditable]'); if (!ed) return;
+  const raw = e.clipboardData.getData('text/plain') || ''; if (!/[\r\n]/.test(raw)) return;
   e.preventDefault();
-  let cur = taskEl(el); if (!cur) return;
-  const def = typ(cur) === 'todo' ? 'todo' : 'text';
-  cur.text = el.textContent + parseLine(lines.shift(), def).text; touch('Tasks', cur);
-  lines.forEach(l => { cur = insertBlock(ui.cur, cur, 'after', parseLine(l, def)); });
-  render(false); focusTask(cur.id, cur.text.length);
+  const ls = raw.split(/\r?\n/).map(s => s.replace(/^\s*(?:[-*•]\s+|\[[ xX]?\]\s*)/, '').trim()).filter(Boolean); if (!ls.length) return;
+  if (!ed.classList.contains('tx')) { document.execCommand('insertText', false, ls[0]); return; }
+  let n = task(ed.closest('.row').dataset.id); if (!n) return;
+  n.text = ed.textContent + ls.shift(); touch('Tasks', n);   // each pasted line becomes its own line
+  const c = kidsOf(cur), i = c.findIndex(x => x.o === n), hi = i + 1 < c.length ? c[i + 1].o.order : n.order + 10 * (ls.length + 1), step = (hi - n.order) / (ls.length + 1);
+  let last = n;
+  ls.forEach((tx, j) => { const nx = blank(); nx.text = tx; nx.order = n.order + step * (j + 1); db.Tasks.push(nx); touch('Tasks', nx); last = nx; });
+  render(''); if (step < 1e-4) saveOrder($('tl'));
+  focusLine(last.id, last.text.length);
 });
 
-/* ---------- ••• handle: tap = options, drag = reorder ---------- */
-view.addEventListener('click', e => { const g = e.target.closest('.grip'); if (g && !dragged) openTask(g.closest('[data-tid]').dataset.tid); });
+/* ---------- handle: drag to reorder ---------- */
 view.addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (g) press = { x: e.clientX, y: e.clientY, row: g.closest('.row') }; });
 document.addEventListener('pointermove', e => {
   if (!press) return;
   if (!drag) {
-    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < 6) return;
+    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < 5) return;
     if (!press.row.isConnected) { press = null; return; }
-    drag = press.row; drag.classList.add('drag');
+    drag = press.row; drag.classList.add('drag'); closeMenu();
   }
-  if (e.clientY < 110) scrollBy(0, -10); else if (e.clientY > innerHeight - 110) scrollBy(0, 10);
-  const hit = document.elementFromPoint(e.clientX, e.clientY), over = hit && hit.closest('.blk');
-  if (!over || over === drag) return;
-  const kids = [...drag.parentElement.children], i = kids.indexOf(drag), j = kids.indexOf(over), r = over.getBoundingClientRect(), mid = r.top + r.height / 2;
-  if (j < 0) return;
-  if (j < i && e.clientY < mid) for (let k = i - 1; k >= j; k--) drag.after(kids[k]);
-  else if (j > i && e.clientY > mid) for (let k = i + 1; k <= j; k++) drag.before(kids[k]);
+  if (e.clientY < 90) scrollBy(0, -10); else if (e.clientY > innerHeight - 90) scrollBy(0, 10);
+  const hit = document.elementFromPoint(e.clientX, e.clientY), over = hit && hit.closest('.row');
+  if (!over || over === drag || over.parentElement !== drag.parentElement) return;
+  const kids = [...drag.parentElement.children], i = kids.indexOf(drag), j = kids.indexOf(over), r = over.getBoundingClientRect(), half = r.top + r.height / 2;
+  if (j < i && e.clientY < half) for (let k = i - 1; k >= j; k--) drag.after(kids[k]);
+  else if (j > i && e.clientY > half) for (let k = i + 1; k <= j; k++) drag.before(kids[k]);
 });
 function endPress() {
   press = null; if (!drag) return;
-  const ids = [...drag.parentElement.children].map(r => r.dataset.tid);
-  drag.classList.remove('drag'); drag = null; dragged = true; setTimeout(() => dragged = false, 50);
-  applyOrder(ids); render(false);
+  const box = drag.parentElement; drag.classList.remove('drag'); drag = null;
+  dragged = true; setTimeout(() => dragged = false, 60);
+  saveOrder(box); flush();
 }
 document.addEventListener('pointerup', endPress);
 document.addEventListener('pointercancel', endPress);
 
-/* ---------- sheet ---------- */
-function openSheet(html) {
-  const s = $('sheet'); $('sb').innerHTML = html;
-  if (sheetOn) return;
-  $('panel').scrollTop = 0; sheetOn = true; clearTimeout(s._t);
-  s.classList.add('on'); void s.offsetWidth; s.classList.add('open');
-}
-function closeSheet() {
-  if (!sheetOn) return;
-  sheetOn = false; add = tk = pf = null;
-  if (document.activeElement) document.activeElement.blur();
-  const s = $('sheet'); s.classList.remove('open'); $('panel').style.transform = '';
-  clearTimeout(s._t); s._t = setTimeout(() => { if (!sheetOn) s.classList.remove('on'); }, 440);
-}
+/* ---------- touch: swipe a row left = delete, swipe right = back ---------- */
+view.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  sw = !KEY || e.target.closest('.grip,input') ? null : { x: t.clientX, y: t.clientY, row: e.target.closest('.row'), on: false };
+}, { passive: true });
+view.addEventListener('touchmove', e => {
+  if (!sw) return;
+  const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+  if (!sw.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 14) return; sw.on = true; }
+  if (sw.row && dx < 0) { sw.row.style.transform = `translateX(${Math.round(dx)}px)`; sw.row.style.opacity = Math.max(.25, 1 + dx / 200); }
+}, { passive: true });
+view.addEventListener('touchend', e => {
+  if (!sw) return;
+  const s = sw, dx = e.changedTouches[0].clientX - s.x; sw = null;
+  if (!s.on) return;
+  if (s.row && s.row.isConnected && dx < -90) { delRow(s.row); return; }
+  if (s.row) resetRow(s.row);
+  if (dx > 80 && cur) goBack(); else flush();
+});
+view.addEventListener('touchcancel', () => { if (sw && sw.row) resetRow(sw.row); sw = null; });
 
-/* ---------- touch gestures ---------- */
-(() => {
-  const sheet = $('sheet'), panel = $('panel');
-  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
-  sheet.addEventListener('touchmove', e => { if (e.target === sheet) e.preventDefault(); }, { passive: false });
-  let sy = null, sx = 0, on = false;
-  panel.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; on = false; sy = panel.scrollTop <= 0 && !e.target.closest('input,textarea,.chips') ? t.clientY : null; }, { passive: true });
-  panel.addEventListener('touchmove', e => {
-    if (sy === null) return;
-    const t = e.touches[0], d = t.clientY - sy;
-    if (!on && Math.abs(t.clientX - sx) > Math.abs(d)) { sy = null; return; }
-    if (d > 6) { on = true; panel.classList.add('drag'); panel.style.transform = `translateY(${d - 6}px)`; }
-    else if (on) panel.style.transform = 'translateY(0)';
-  }, { passive: true });
-  const end = e => { if (sy === null) return; const d = e.changedTouches[0].clientY - sy; sy = null; panel.classList.remove('drag'); if (!on) return; on = false; if (d > 100) closeSheet(); else panel.style.transform = ''; };
-  panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
-
-  // swipe a row left = delete, swipe right on a list = back
-  view.addEventListener('touchstart', e => { const t = e.touches[0]; sw = !KEY || e.target.closest('.grip,input') ? null : { x: t.clientX, y: t.clientY, row: e.target.closest('[data-tid]'), on: false }; }, { passive: true });
-  view.addEventListener('touchmove', e => {
-    if (!sw) return;
-    const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
-    if (!sw.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 14) return; sw.on = true; }
-    if (sw.row) { const x = Math.min(0, dx); sw.row.style.transform = `translateX(${x}px)`; sw.row.style.opacity = Math.max(.25, 1 + x / 200); }
-  }, { passive: true });
-  view.addEventListener('touchend', e => {
-    if (!sw) return;
-    const s = sw, dx = e.changedTouches[0].clientX - s.x; sw = null;
-    if (!s.on) return;
-    if (s.row && dx < -100) return delTask(s.row.dataset.tid);
-    if (s.row) { s.row.style.transform = ''; s.row.style.opacity = ''; }
-    if (dx > 80 && tab === 'page') go('home');
-  });
-  view.addEventListener('touchcancel', () => { if (sw && sw.row) { sw.row.style.transform = ''; sw.row.style.opacity = ''; } sw = null; });
-
-  // pull down to refresh
-  const ld = $('ld'), sp = ld.firstElementChild; let py = null, px = 0;
-  addEventListener('touchstart', e => { py = !KEY || sheetOn || scrollY > 2 || ld.classList.contains('on') || e.target.closest('.grip') ? null : e.touches[0].clientY; px = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchmove', e => {
-    if (py === null) return;
-    const d = e.touches[0].clientY - py, dx = Math.abs(e.touches[0].clientX - px), k = dx > d ? 0 : Math.max(0, d);
-    if (k > 4) ld.classList.remove('ok');
-    ld.style.opacity = k ? Math.min(k / 70, 1) : ''; sp.style.transform = k ? `rotate(${k * 3}deg)` : '';
-  }, { passive: true });
-  addEventListener('touchend', e => {
-    if (py === null) return;
-    const t = e.changedTouches[0], d = t.clientY - py, dx = Math.abs(t.clientX - px); py = null;
-    ld.style.opacity = ''; sp.style.transform = '';
-    if (d > 80 && d > dx) { ldOn(); sync(); }
-  });
-
-  // keep sheets above the iPhone keyboard
-  const vv = window.visualViewport;
-  if (vv) { const kb = () => document.documentElement.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + 'px'); vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb); }
-})();
-
-/* ---------- Mac shortcuts: N = new, / = search, Esc = close ---------- */
+/* ---------- keyboard ---------- */
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && sheetOn) return closeSheet();
-  const a = document.activeElement;
-  if (sheetOn || !KEY || e.metaKey || e.ctrlKey || e.altKey || (a && (a.isContentEditable || /INPUT|TEXTAREA/.test(a.tagName)))) return;
-  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openAdd(); }
-  if (e.key === '/') { e.preventDefault(); if (tab !== 'search') go('search'); $('srch').focus(); }
+  const t = e.target;
+  if (t.getAttribute && t.getAttribute('role') === 'button' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); return; }
+  if (e.key === 'Escape' && !t.isContentEditable && t.tagName !== 'INPUT') { if (sm) closeMenu(); else if (KEY && cur) goBack(); }
 });
 
 /* ---------- home-screen icon: black tick on white ---------- */
@@ -872,15 +659,14 @@ document.addEventListener('keydown', e => {
 })();
 
 /* ---------- start ---------- */
-document.querySelectorAll('[data-ic]').forEach(e => { e.innerHTML = ic(e.dataset.ic); });
-setInterval(() => { if (document.hidden || !KEY) return; if (day && day !== iso(0) && !drag && !sw) render(false); if (!ctl) sync(); }, 20000);
+setInterval(() => { if (document.hidden || !KEY) return; flush(); if (!ctl) sync(); }, 20000);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) { if (KEY && day !== iso(0)) render(false); sync(); }
+  if (!document.hidden) { if (KEY) { gi = Math.floor(Math.random() * 9); dirty = true; flush(); } sync(); }
   else if (waiting()) sync(true);   // send unsaved changes as you leave the app
 });
 addEventListener('online', () => sync());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-render(true);
+render('in');
 sync();
 </script>
 </body>
